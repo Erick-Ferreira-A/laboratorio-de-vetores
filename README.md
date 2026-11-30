@@ -21,11 +21,11 @@ O navegador guarda o tema, a última cena e o progresso nos exercícios. Use os 
 
 - **Instituição** · UNASP – SP
 - **Curso** · Ciências da Computação, 4º semestre
-- **Professor** · Oliveira Nunes, Marcos
+- **Professor** · Marcos Oliveira Nunes
 - **Alunos**
-  - Vinícius Souza Borges
   - Erick Ferreira Aleixo
-  - BUENO DE FREITAS, KAUE
-  - Soares Lima, Henrique
-  - FREDERICO ARAUJO DE SOUSA, JOAO
+  - Henrique Soares Lima
+  - Joao Frederico Araujo de Sousa
+  - Kaue Bueno de Freitas
+  - Vinícius Souza Borges
 - **Atividades** · 3 e 5 da Lista 4
