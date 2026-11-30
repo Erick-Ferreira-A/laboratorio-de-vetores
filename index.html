@@ -48,6 +48,9 @@ nav a:hover{color:var(--green);text-decoration:underline}
 .hero .button{background:var(--mint);border-color:var(--mint);margin-top:1.4rem;padding:.65rem 1rem}
 .hero .button:hover{background:#e1ffe7}
 .hero-figure{border:1px solid #476463;border-radius:var(--radius);overflow:hidden;background:var(--dark-2)}
+.hero-figure canvas[data-motion="on"]{cursor:pointer}
+.hero-figure canvas:focus-visible{outline-offset:-4px}
+#cover-mode{margin-left:auto}
 .hero-figure canvas{width:100%;height:clamp(240px,31vw,360px);display:block}
 .hero-figure figcaption{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;padding:.8rem 1.05rem;color:#e1eee8;border-top:1px solid #476463;font-size:var(--small)}
 .key{display:inline-flex;align-items:center;gap:.45rem}
@@ -176,7 +179,7 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
 :root[data-theme="dark"]{color-scheme:dark;--paper:#101c1b;--white:#192824;--ink:#eff7ef;--muted:#b4c6bf;--line:#3b514b;--green:#a6eac1;--panel:#223630;--panel-line:#40574f;--formula-ink:#c6f1d5;--field-line:#587169;--hover:#294139;--danger:#ffb3a7}
 .hero,.stage{color:#fffef9}
 .hero .button{color:#172524}
-.stage-head button,.stage-head select,.touch-controls button,#replay-cover{color:#fffef9;background:#1e4544;border-color:#547371}
+.stage-head button,.stage-head select,.touch-controls button{color:#fffef9;background:#1e4544;border-color:#547371}
 .touch-controls button[aria-pressed="true"]{color:#172524;background:var(--mint)}
 .switch button[aria-pressed="true"]{color:#fffef9}
 [data-theme=dark] .switch button[aria-pressed="true"]{background:#315c4e;border-color:#a6eac1}
@@ -196,8 +199,6 @@ button:disabled{opacity:.55;cursor:default}
 .field-error{display:block;color:var(--danger);font-size:.76rem;font-weight:600;line-height:1.25;margin-top:.25rem}
 .top .wrap{gap:.65rem 1rem}
 .theme-toggle{white-space:nowrap}
-#replay-cover{min-height:32px;margin-left:auto;padding:.25rem .6rem}
-#replay-cover:hover{background:#305756}
 #stage-title{scroll-margin-top:.75rem}
 .zoom-controls{display:inline-flex;align-items:center;gap:.35rem;flex-shrink:0}
 .scene-notices p{padding:.35rem 1.1rem;margin:0;background:#203f3a;color:#e2f3e7;font-size:var(--small);border-bottom:1px solid #41615e}
@@ -230,11 +231,7 @@ button:disabled{opacity:.55;cursor:default}
   .brand{margin-bottom:0}
   .theme-toggle{min-height:34px;padding:.25rem .45rem;font-size:.8rem}
 }
-@media (prefers-reduced-motion:no-preference){
-  .section-enter{animation:section-enter .45s ease-out both}
-  @keyframes section-enter{from{opacity:.72;transform:translateY(8px)}to{opacity:1;transform:none}}
-}
-@media print{.theme-toggle,#replay-cover,.touch-controls,#reset-quiz,.lab-inputs,#stage-title+.actions{display:none!important}.section-enter{animation:none}}
+@media print{.theme-toggle,.touch-controls,#reset-quiz,.lab-inputs,#stage-title+.actions{display:none!important}}
 </style>
 </head>
 <body>
@@ -258,7 +255,7 @@ button:disabled{opacity:.55;cursor:default}
       </div>
       <figure class="hero-figure">
         <canvas id="hero-canvas" role="img" aria-label="Dois vetores, u e v, formam um paralelogramo. O vetor normal n é perpendicular à sua superfície."></canvas>
-        <figcaption><span class="key u">u</span><span class="key v">v</span><span class="key n">n = u × v (direção)</span><span>Área = ‖n‖</span><button type="button" id="replay-cover" hidden>Rever animação</button></figcaption>
+        <figcaption><span class="key u">u</span><span class="key v">v</span><span class="key n">n = u × v (direção)</span><span>Área = ‖n‖</span><span id="cover-mode">Vista 2D · plano xy</span></figcaption>
       </figure>
     </div>
   </header>
@@ -523,7 +520,7 @@ button:disabled{opacity:.55;cursor:default}
   </section>
   <section id="exercicios">
     <div class="wrap">
-      <div class="section-head"><p class="kicker">Prática</p><h2>Resolva e confira</h2><p>Faça a conta antes de testar no laboratório. Você pode digitar decimais com vírgula ou ponto e frações como 1/2.</p></div>
+      <div class="section-head"><p class="kicker">Prática</p><h2>Resolva e confira</h2><p>Faça a conta antes de testar no laboratório. Se travar, abra a dica do exercício ou consulte as <a href="#tecnicas">técnicas de resolução</a>. Digite decimais com vírgula ou ponto e frações como 1/2.</p></div>
       <div class="progress-row"><progress id="progress" value="0" max="6" aria-label="Exercícios resolvidos"></progress><span id="progress-text" aria-live="polite">0 de 6 resolvidos</span><button type="button" id="reset-quiz" disabled>Reiniciar exercícios</button></div>
       <div class="exercises" id="quiz"></div>
     </div>
@@ -832,7 +829,9 @@ r = Cross(v, u)</code></pre>
         line(add(add(p, side), up), add(p, up), colors.n, 1.2);
       }
     }
-    if (mode === "cross" && !flat) {
+    if (options.coverFlat) {
+      label("⊙ n", ...screen(origin), colors.n);
+    } else if (mode === "cross" && !flat) {
       const name = options.beam ? "M" : "n";
       arrow(normal, colors.n, shortened && options.ticks ? name + "*" : name, 3.4);
     }
@@ -1404,56 +1403,96 @@ r = Cross(v, u)</code></pre>
   });
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const replay = byId("replay-cover");
-  const cover = calculate([2.7, 0, 0], [.7, 2.6, .35]);
-  let coverView = initialView;
+  const cover = calculate([2.7, 0, 0], [.7, 2.6, 0]);
+  const coverMode = byId("cover-mode");
+  const cycleLength = 16000;
+  const ease = value => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, value)));
+  let coverElapsed = 0;
+  let previousFrame;
   let animationFrame = 0;
+  let coverVisible = !("IntersectionObserver" in window);
+  let coverPaused = false;
 
   function drawCover() {
-    plot(hero, cover, "cross", 3, coverView, {grid: true});
-  }
-
-  function playCover() {
-    if (reducedMotion.matches) return;
-    cancelAnimationFrame(animationFrame);
-    const start = performance.now();
-    const animate = now => {
-      const progress = Math.min(Math.max((now - start) / 2200, 0), 1);
-      const remaining = (1 - progress) ** 3;
-      coverView = {yaw: initialView.yaw - .72 * remaining, pitch: initialView.pitch + .18 * remaining};
-      drawCover();
-      if (progress < 1) animationFrame = requestAnimationFrame(animate);
+    const phase = coverElapsed % cycleLength;
+    const tilt = ease((phase - 2200) / 3200) * (1 - ease((phase - 11900) / 3500));
+    const camera = {
+      yaw: -.1 + 2 * Math.PI * phase / cycleLength,
+      pitch: Math.PI / 2 - tilt * (Math.PI / 2 - .52)
     };
-    animationFrame = requestAnimationFrame(animate);
+    const flat = tilt < .015;
+    const caption = (flat ? "Vista 2D · plano xy" : "Vista 3D") + (coverPaused ? " · Pausada" : "");
+    if (coverMode.textContent !== caption) coverMode.textContent = caption;
+    plot(hero, cover, "cross", 3, camera, {grid: true, coverFlat: flat});
   }
 
-  function setMotionControls() {
-    replay.hidden = reducedMotion.matches;
-    if (reducedMotion.matches) {
-      cancelAnimationFrame(animationFrame);
-      coverView = initialView;
-      drawCover();
+  function animateCover(now) {
+    if (previousFrame !== undefined) coverElapsed = (coverElapsed + Math.min(now - previousFrame, 64)) % cycleLength;
+    previousFrame = now;
+    drawCover();
+    animationFrame = requestAnimationFrame(animateCover);
+  }
+
+  function syncCoverMotion() {
+    cancelAnimationFrame(animationFrame);
+    previousFrame = undefined;
+    if (coverVisible && !document.hidden && !coverPaused && !reducedMotion.matches) {
+      animationFrame = requestAnimationFrame(animateCover);
     }
   }
 
-  replay.addEventListener("click", playCover);
-  reducedMotion.addEventListener("change", setMotionControls);
-  setMotionControls();
+  const coverDescription = hero.getAttribute("aria-label");
+  function describeCoverMotion() {
+    if (reducedMotion.matches) {
+      hero.setAttribute("role", "img");
+      hero.setAttribute("aria-label", coverDescription);
+      hero.removeAttribute("tabindex");
+      hero.removeAttribute("aria-pressed");
+      hero.removeAttribute("title");
+      delete hero.dataset.motion;
+    } else {
+      hero.setAttribute("role", "button");
+      hero.setAttribute("tabindex", "0");
+      hero.setAttribute("aria-label", coverDescription + " Pausar animação");
+      hero.setAttribute("aria-pressed", coverPaused);
+      hero.title = "Clique para pausar ou continuar a animação";
+      hero.dataset.motion = "on";
+    }
+  }
+
+  function toggleCoverMotion() {
+    if (reducedMotion.matches) return;
+    coverPaused = !coverPaused;
+    describeCoverMotion();
+    drawCover();
+    syncCoverMotion();
+  }
+
+  hero.addEventListener("click", toggleCoverMotion);
+  hero.addEventListener("keydown", event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    if (!event.repeat) toggleCoverMotion();
+  });
+  document.addEventListener("visibilitychange", syncCoverMotion);
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) {
+      coverElapsed = 0;
+      coverPaused = false;
+    }
+    describeCoverMotion();
+    drawCover();
+    syncCoverMotion();
+  });
+  describeCoverMotion();
   if ("IntersectionObserver" in window) {
-    const reveal = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        if (!reducedMotion.matches) entry.target.classList.add("section-enter");
-        reveal.unobserve(entry.target);
-      });
-    }, {threshold: .15});
-    all("main section > .wrap > .section-head").forEach(heading => reveal.observe(heading));
-    const coverObserver = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      playCover();
-      coverObserver.disconnect();
-    }, {threshold: .2});
+    const coverObserver = new IntersectionObserver(([entry]) => {
+      coverVisible = entry.isIntersecting;
+      syncCoverMotion();
+    });
     coverObserver.observe(hero);
+  } else {
+    syncCoverMotion();
   }
 
   if (!restoreScene()) chooseExample("dot");
