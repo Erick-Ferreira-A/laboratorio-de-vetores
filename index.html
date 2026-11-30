@@ -6,6 +6,12 @@
 <meta name="description" content="Aprenda produto escalar e produto vetorial com exemplos, exercícios e um laboratório interativo em 2D e 3D.">
 <title>Produto escalar e produto vetorial | Laboratório de vetores</title>
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<script>
+try {
+  const theme = localStorage.getItem("vetores:tema");
+  if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+} catch {}
+</script>
 <style>
 :root{color-scheme:light;--paper:#f6f5ef;--white:#fffef9;--ink:#172524;--muted:#51615e;--line:#d5dbd1;--dark:#102b2a;--dark-2:#143534;--mint:#baf4c9;--green:#14644e;--u:#f8ae79;--v:#92d6ff;--n:#baf4c9;--small:.9rem;--mono:Consolas,"Courier New",monospace;--radius:18px}
 *{box-sizing:border-box}
@@ -165,6 +171,70 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
 @media(max-width:640px){.academic-credit .wrap{grid-template-columns:1fr 1fr}.academic-credit .institution{grid-column:1/-1}}
 @media(max-width:360px){.academic-credit .wrap{grid-template-columns:1fr}}
 @media print{.academic-credit{break-inside:avoid}}
+
+:root{--panel:#e9eee5;--panel-line:#cad5c9;--formula-ink:#163b31;--field-line:#aebbb1;--hover:#eaf5e9;--danger:#9a3828}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#101c1b;--white:#192824;--ink:#eff7ef;--muted:#b4c6bf;--line:#3b514b;--green:#a6eac1;--panel:#223630;--panel-line:#40574f;--formula-ink:#c6f1d5;--field-line:#587169;--hover:#294139;--danger:#ffb3a7}
+.hero,.stage{color:#fffef9}
+.hero .button{color:#172524}
+.stage-head button,.stage-head select,.touch-controls button,#replay-cover{color:#fffef9;background:#1e4544;border-color:#547371}
+.touch-controls button[aria-pressed="true"]{color:#172524;background:var(--mint)}
+.switch button[aria-pressed="true"]{color:#fffef9}
+[data-theme=dark] .switch button[aria-pressed="true"]{background:#315c4e;border-color:#a6eac1}
+button:hover{background:var(--hover)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline-color:var(--green)}
+.stage :focus-visible,.hero :focus-visible,.stage canvas:focus-visible{outline-color:var(--mint)}
+.prelude,.formula,.readout,.callout,pre{background:var(--panel)}
+.formula{color:var(--formula-ink)}
+.readout dt{color:var(--muted)}
+.readout .live-formula{border-color:var(--panel-line)}
+.coord input,.exercise input,.controls select{border-color:var(--field-line)}
+.feedback{color:var(--danger)}
+.feedback.ok{color:var(--green)}
+.coord input[aria-invalid=true],.exercise input[aria-invalid=true]{border-color:var(--danger);outline:1px solid var(--danger)}
+.stale-output{opacity:.72}
+.field-error{display:block;color:var(--danger);font-size:.76rem;font-weight:600;line-height:1.25;margin-top:.25rem}
+.top .wrap{gap:.65rem 1rem}
+.theme-toggle{white-space:nowrap}
+#replay-cover{min-height:32px;margin-left:auto;padding:.25rem .6rem}
+#replay-cover:hover{background:#305756}
+#stage-title{scroll-margin-top:.75rem}
+.zoom-controls{display:inline-flex;align-items:center;gap:.35rem;flex-shrink:0}
+.scene-notices p{padding:.35rem 1.1rem;margin:0;background:#203f3a;color:#e2f3e7;font-size:var(--small);border-bottom:1px solid #41615e}
+#stale-scene{color:#ffe0b3}
+.lab-inputs .actions{margin-top:.8rem}
+.resolution{border-radius:9px;padding:.55rem .7rem;font-size:var(--small)}
+.touch-controls{display:none}
+.stage #lab-canvas{touch-action:pan-y}
+.stage #lab-canvas.touch-active{touch-action:none}
+.support{background:var(--panel);padding:2rem 0}
+.support-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.support h2{font-size:clamp(1.5rem,4vw,2.25rem);margin-bottom:.45rem}
+.support p{color:var(--muted)}
+.support .button{background:var(--dark);border-color:var(--dark);color:#fffef9}
+[data-theme=dark] .support .button{background:var(--mint);color:#172524}
+@media (pointer:coarse){.touch-controls{display:block;padding:.55rem 1.1rem;border-bottom:1px solid #41615e}}
+@media (max-width:850px){
+  .lab>.lab-inputs{padding:1rem;background:var(--white);border-bottom:1px solid var(--line)}
+  .lab>.controls{padding:1rem}
+  .lab-switches{display:flex;flex-wrap:wrap;column-gap:1.3rem}
+  .lab-inputs .switch{margin-bottom:.65rem}
+  .lab-inputs .actions{margin-top:.55rem}
+  .lab-inputs select{width:100%;min-width:0;display:block;border:1px solid var(--field-line);border-radius:8px;background:var(--white);color:var(--ink);padding:.45rem .55rem}
+  .lab-inputs .control-note{margin-bottom:0}
+  .stage canvas{height:clamp(225px,60vw,340px)}
+}
+@media (max-width:640px){
+  .top .wrap{display:grid;grid-template-columns:1fr auto}
+  .top nav{grid-row:2;grid-column:1/-1}
+  .brand{margin-bottom:0}
+  .theme-toggle{min-height:34px;padding:.25rem .45rem;font-size:.8rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .section-enter{animation:section-enter .45s ease-out both}
+  @keyframes section-enter{from{opacity:.72;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media print{.theme-toggle,#replay-cover,.touch-controls,#reset-quiz,.lab-inputs,#stage-title+.actions{display:none!important}.section-enter{animation:none}}
 </style>
 </head>
 <body>
@@ -174,6 +244,7 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
     <nav aria-label="Navegação do material">
       <a href="#fundamentos">Fundamentos</a><a href="#laboratorio">Laboratório</a><a href="#exemplos">Exemplos</a><a href="#exercicios">Exercícios</a><a href="#geogebra">GeoGebra</a>
     </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" hidden>Modo escuro</button>
   </div>
 </header>
 <main id="inicio">
@@ -187,7 +258,7 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
       </div>
       <figure class="hero-figure">
         <canvas id="hero-canvas" role="img" aria-label="Dois vetores, u e v, formam um paralelogramo. O vetor normal n é perpendicular à sua superfície."></canvas>
-        <figcaption><span class="key u">u</span><span class="key v">v</span><span class="key n">n = u × v (direção)</span><span>Área = ‖n‖</span></figcaption>
+        <figcaption><span class="key u">u</span><span class="key v">v</span><span class="key n">n = u × v (direção)</span><span>Área = ‖n‖</span><button type="button" id="replay-cover" hidden>Rever animação</button></figcaption>
       </figure>
     </div>
   </header>
@@ -281,7 +352,7 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
       <div class="lab">
         <figure class="stage">
           <div class="stage-head">
-            <span id="stage-title">Projeção no plano xy</span>
+            <span id="stage-title" tabindex="-1">Projeção no plano xy</span>
             <div class="actions view-actions" aria-label="Controles da câmera">
               <div class="actions" id="orbit-controls" hidden>
                 <label class="sr" for="camera">Vista da câmera</label>
@@ -291,20 +362,31 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
                 <button type="button" data-turn="-1" aria-label="Girar cena à esquerda">⟲</button>
                 <button type="button" data-turn="1" aria-label="Girar cena à direita">⟳</button>
               </div>
-              <button type="button" data-zoom="-1" aria-label="Diminuir zoom">−</button>
-              <output id="zoom-level" aria-label="Nível de zoom">100%</output>
-              <button type="button" data-zoom="1" aria-label="Aumentar zoom">+</button>
+              <div class="zoom-controls" role="group" aria-label="Zoom">
+                <button type="button" data-zoom="-1" aria-label="Diminuir zoom">−</button>
+                <output id="zoom-level" aria-label="Nível de zoom">100%</output>
+                <button type="button" data-zoom="1" aria-label="Aumentar zoom">+</button>
+              </div>
               <button type="button" id="reset-view">Reenquadrar</button>
             </div>
           </div>
-          <canvas id="lab-canvas" tabindex="0" role="img" aria-label="Representação cartesiana dos vetores e do resultado" aria-describedby="scene-summary"></canvas>
+          <div class="scene-notices">
+            <p id="scale-note" hidden></p>
+            <p id="stale-scene" role="status" hidden>Última cena válida. Corrija o campo destacado para atualizar.</p>
+          </div>
+          <div class="touch-controls">
+            <button type="button" id="touch-toggle" aria-pressed="false" aria-controls="lab-canvas">Ativar interação por toque</button>
+          </div>
+          <canvas id="lab-canvas" tabindex="0" role="img" aria-label="Representação cartesiana dos vetores e do resultado" aria-describedby="scene-help scene-summary"></canvas>
           <figcaption class="stage-footer">
-            <div class="legend"><span class="key u">u</span><span class="key v">v</span><span class="key n" id="result-legend">p = projeção de u sobre v</span><span class="key s" id="sum-legend" hidden>u + v</span><span class="key diff" id="diff-legend" hidden>u − v</span></div>
+            <div class="legend"><span class="key u" id="u-legend">u</span><span class="key v" id="v-legend">v</span><span class="key n" id="result-legend">p = projeção de u sobre v</span><span class="key s" id="sum-legend" hidden>u + v</span><span class="key diff" id="diff-legend" hidden>u − v</span></div>
             <p id="scene-help">Arraste a ponta de u ou v para mover o vetor. Use − e + para o zoom.</p>
             <p id="scene-summary">Tracejado entre a ponta de u e a ponta da sua projeção sobre v.</p>
           </figcaption>
         </figure>
         <div class="controls">
+          <div class="lab-inputs" id="lab-inputs">
+          <div class="lab-switches">
           <fieldset><legend>Operação</legend><div class="switch">
             <button type="button" data-op="dot" aria-pressed="true">Escalar ·</button>
             <button type="button" data-op="cross" aria-pressed="false">Vetorial ×</button>
@@ -314,6 +396,7 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
             <button type="button" data-mode="2" aria-pressed="true">Plano 2D</button>
             <button type="button" data-mode="3" aria-pressed="false">Espaço 3D</button>
           </div></fieldset>
+          </div>
           <label class="control-title" for="preset">Exemplo para explorar</label>
           <select id="preset">
             <option value="dot">Ângulo de 45° e projeção</option>
@@ -330,11 +413,13 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
             <option value="custom" disabled>Componentes personalizadas</option>
           </select>
           <fieldset class="vectors"><legend class="sr">Componentes dos vetores</legend>
-            <div class="coord" data-mode="2"><strong aria-hidden="true">u</strong><label>x <input id="ux" aria-label="Componente x de u" type="number" min="-20" max="20" step=".01" value="2"></label><label>y <input id="uy" aria-label="Componente y de u" type="number" min="-20" max="20" step=".01" value="1"></label><label class="z" hidden>z <input id="uz" aria-label="Componente z de u" type="number" min="-20" max="20" step=".01" value="0" disabled></label></div>
-            <div class="coord" data-mode="2"><strong aria-hidden="true">v</strong><label>x <input id="vx" aria-label="Componente x de v" type="number" min="-20" max="20" step=".01" value="1"></label><label>y <input id="vy" aria-label="Componente y de v" type="number" min="-20" max="20" step=".01" value="3"></label><label class="z" hidden>z <input id="vz" aria-label="Componente z de v" type="number" min="-20" max="20" step=".01" value="0" disabled></label></div>
+            <div class="coord" data-mode="2"><strong id="u-field" aria-hidden="true">u</strong><label>x <input id="ux" aria-label="Componente x de u" type="number" min="-20" max="20" step=".01" value="2"></label><label>y <input id="uy" aria-label="Componente y de u" type="number" min="-20" max="20" step=".01" value="1"></label><label class="z" hidden>z <input id="uz" aria-label="Componente z de u" type="number" min="-20" max="20" step=".01" value="0" disabled></label></div>
+            <div class="coord" data-mode="2"><strong id="v-field" aria-hidden="true">v</strong><label>x <input id="vx" aria-label="Componente x de v" type="number" min="-20" max="20" step=".01" value="1"></label><label>y <input id="vy" aria-label="Componente y de v" type="number" min="-20" max="20" step=".01" value="3"></label><label class="z" hidden>z <input id="vz" aria-label="Componente z de v" type="number" min="-20" max="20" step=".01" value="0" disabled></label></div>
           </fieldset>
-          <div class="actions"><button type="button" id="swap">Trocar u e v</button></div>
+          <div class="actions"><button type="button" id="swap">Trocar u e v</button><button type="button" id="reset-lab">Restaurar cena inicial</button></div>
           <p class="control-note" id="dim-note">Use componentes entre −20 e 20. No plano, z vale zero.</p>
+          </div>
+          <div class="lab-output" id="lab-output">
           <div class="readout" id="readout" aria-live="polite"></div>
           <details class="detail-panel">
             <summary>Camadas do gráfico</summary>
@@ -353,6 +438,7 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
             <button type="button" class="copy" data-copy="geo-live">Copiar comandos</button>
             <span class="copy-status" role="status"></span>
           </details>
+          </div>
         </div>
       </div>
     </div>
@@ -438,7 +524,7 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
   <section id="exercicios">
     <div class="wrap">
       <div class="section-head"><p class="kicker">Prática</p><h2>Resolva e confira</h2><p>Faça a conta antes de testar no laboratório. Você pode digitar decimais com vírgula ou ponto e frações como 1/2.</p></div>
-      <div class="progress-row"><progress id="progress" value="0" max="6" aria-label="Exercícios resolvidos"></progress><span id="progress-text" aria-live="polite">0 de 6 resolvidos</span></div>
+      <div class="progress-row"><progress id="progress" value="0" max="6" aria-label="Exercícios resolvidos"></progress><span id="progress-text" aria-live="polite">0 de 6 resolvidos</span><button type="button" id="reset-quiz" disabled>Reiniciar exercícios</button></div>
       <div class="exercises" id="quiz"></div>
     </div>
   </section>
@@ -479,6 +565,12 @@ r = Cross(v, u)</code></pre>
         </article>
       </div>
       <div class="prelude" style="margin-top:1rem;margin-bottom:0"><strong>Para documentar a atividade em equipe.</strong> Registre as contas e salve os links ou as capturas das duas construções. Explique o que muda ao trocar a ordem dos vetores. Se usar IA para tirar dúvidas, registre a pergunta, a resposta e como o grupo a verificou.</div>
+    </div>
+  </section>
+  <section class="support" id="suporte">
+    <div class="wrap support-row">
+      <div><h2>Dúvidas sobre o material?</h2><p>Envie sua pergunta ou conte em que etapa você precisa de ajuda.</p></div>
+      <a class="button" href="mailto:erickfaleixo@gmail.com?subject=D%C3%BAvida%20sobre%20o%20Laborat%C3%B3rio%20de%20Vetores">Solicitar suporte por e-mail</a>
     </div>
   </section>
 </main>
@@ -526,12 +618,35 @@ r = Cross(v, u)</code></pre>
   let dim = 2;
   let view = {...initialView};
   let scene;
+  let renderedScene;
+  let hasInputError = false;
+  let beam = false;
+  let touchActive = false;
   let drag;
   let zoom = 1;
   let labGeometry;
   const views = {oblique: initialView, xy: {yaw: 0, pitch: Math.PI / 2}, xz: {yaw: 0, pitch: 0}, yz: {yaw: -Math.PI / 2, pitch: 0}};
   const modeTitle = {dot: "Projeção", cross: "Normal e área", sum: "Soma e diferença"};
-  const layers = {grid: true, sum: true, diff: true, triangle: false, normal: false};
+  const defaultLayers = {grid: true, sum: true, diff: true, triangle: false, normal: false};
+  const layers = {...defaultLayers};
+  const sceneKey = "vetores:cena-v1";
+  const progressKey = "vetores:progresso-v1";
+
+  function loadState(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key));
+    } catch {
+      return null;
+    }
+  }
+
+  function storeState(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // The laboratory still runs if the browser prevents local storage.
+    }
+  }
 
   function calculate(u, v) {
     const d = dot(u, v);
@@ -571,7 +686,7 @@ r = Cross(v, u)</code></pre>
       (x * syaw + y * cyaw) * spitch + z * cpitch
     ];
     const sum = add(u, v);
-    const fitting = mode === "dot" ? [u, v, ...(p ? [p] : [])] : [u, v, sum];
+    const fitting = mode === "dot" || options.beam ? [u, v, ...(mode === "dot" && p ? [p] : [])] : [u, v, sum];
     if (mode === "cross" && !flat) fitting.push(normal);
     const radius = Math.max(1.35, ...fitting.map(magnitude));
     const fittingScale = Math.min(width / 2 - 24, height / 2 - 28) / radius;
@@ -672,7 +787,7 @@ r = Cross(v, u)</code></pre>
       }
     });
 
-    if ((mode === "cross" || mode === "sum") && area > 0) {
+    if (!options.beam && (mode === "cross" || mode === "sum") && area > 0) {
       const polygon = options.triangle ? [origin, u, v] : [origin, u, sum, v];
       ctx.beginPath();
       ctx.moveTo(...screen(polygon[0]));
@@ -701,10 +816,10 @@ r = Cross(v, u)</code></pre>
       if (radius * scale > 13) label("θ", ...screen(arc(angle / 2)), "#f1e2ba");
     }
 
-    if ((mode === "sum" || mode === "cross") && options.sum) arrow(sum, colors.s, "u + v", 2.6, mode === "cross");
+    if (!options.beam && (mode === "sum" || mode === "cross") && options.sum) arrow(sum, colors.s, "u + v", 2.6, mode === "cross");
     if (mode === "sum" && options.diff) arrow(u, colors.diff, "u − v", 2.5, true, v);
-    arrow(u, colors.u, "u", 3.8);
-    arrow(v, colors.v, "v", 3.4);
+    arrow(u, colors.u, options.beam ? "r" : "u", 3.8);
+    arrow(v, colors.v, options.beam ? "F" : "v", 3.4);
     if (mode === "dot" && p) {
       line(u, p, colors.n, 1.5, true);
       arrow(p, colors.n, "p", 2.45, true);
@@ -717,7 +832,10 @@ r = Cross(v, u)</code></pre>
         line(add(add(p, side), up), add(p, up), colors.n, 1.2);
       }
     }
-    if (mode === "cross" && !flat) arrow(normal, colors.n, "n", 3.4);
+    if (mode === "cross" && !flat) {
+      const name = options.beam ? "M" : "n";
+      arrow(normal, colors.n, shortened && options.ticks ? name + "*" : name, 3.4);
+    }
     if (mode === "cross" && flat && area > 0) {
       label(n[2] > 0 ? "⊙ n sai da tela (+z)" : "⊗ n entra na tela (−z)", 9, 26, colors.n);
     }
@@ -729,27 +847,47 @@ r = Cross(v, u)</code></pre>
   }
 
   function redraw() {
-    labGeometry = plot(lab, scene, op, dim, view, {
-      ...layers, zoom, ticks: true, plane: byId("camera").value, dragScale: drag?.scale
+    if (!scene || !renderedScene) return;
+    labGeometry = plot(lab, scene, renderedScene.op, renderedScene.dim, view, {
+      ...renderedScene.layers, zoom, ticks: true,
+      plane: byId("camera").value, dragScale: drag?.scale, beam: renderedScene.beam
     });
-    return labGeometry?.shortened;
+    const scaleNote = byId("scale-note");
+    scaleNote.hidden = !labGeometry?.shortened;
+    scaleNote.textContent = labGeometry?.shortened
+      ? (renderedScene.beam ? "M*" : "n*") + " mostra direção e sentido. O comprimento da seta foi reduzido."
+      : "";
+  }
+
+  function numberError(input) {
+    if (input.disabled) return "";
+    if (input.validity.badInput || !Number.isFinite(input.valueAsNumber)) return "Digite um número.";
+    if (input.validity.rangeOverflow || input.validity.rangeUnderflow) return "Use um valor entre −20 e 20.";
+    if (input.validity.stepMismatch) return "Use até duas casas decimais.";
+    return "";
   }
 
   function update() {
-    const vectors = coords.map(inputs => inputs.map((input, index) => (
-      dim === 2 && index === 2 ? 0 : input.validity.valid ? input.valueAsNumber : NaN
-    )));
-    const valid = vectors.flat().every(Number.isFinite);
-    scene = valid ? calculate(...vectors) : null;
-    const shortened = redraw();
+    const vectors = coords.map(inputs => inputs.map(input => {
+      const error = numberError(input);
+      const message = byId(input.id + "-error");
+      message.textContent = error;
+      message.hidden = !error;
+      if (error) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+      return input.disabled ? 0 : error ? NaN : input.valueAsNumber;
+    }));
+    hasInputError = !vectors.flat().every(Number.isFinite);
+    byId("stale-scene").hidden = !hasInputError;
+    byId("lab-output").classList.toggle("stale-output", hasInputError);
+    byId("lab-output").inert = hasInputError;
+    if (hasInputError) return;
+
+    scene = calculate(...vectors);
+    renderedScene = {op, dim, beam, layers: {...layers}};
+    redraw();
     const readout = byId("readout");
     const summary = byId("scene-summary");
-    if (!valid) {
-      readout.textContent = "Preencha as componentes visíveis com números entre −20 e 20, com até duas casas decimais.";
-      summary.textContent = "O desenho aparece quando as componentes são válidas.";
-      byId("geo-live").textContent = "Preencha componentes válidas para gerar os comandos.";
-      return;
-    }
     const {u, v, d, n, area, angle, p} = scene;
     let formula;
     let rows;
@@ -795,7 +933,20 @@ r = Cross(v, u)</code></pre>
         ? "A região sombreada é o paralelogramo. A normal tem direção perpendicular à tela."
         : "A região sombreada é o paralelogramo. A normal é perpendicular a essa região.";
       if (layers.triangle && area > 0) summary.textContent = "A área sombreada é a do triângulo entre a origem e as pontas de u e v. As linhas tracejadas completam o paralelogramo.";
-      if (shortened) summary.textContent += " A seta de n foi encurtada para preservar a leitura dos vetores.";
+      if (beam) {
+        formula = "M = r × F = " + tuple(n, 3) + " kN·m";
+        rows = [
+          ["Distância do apoio ‖r‖", fmt(magnitude(u)) + " m"],
+          ["Intensidade da força ‖F‖", fmt(magnitude(v)) + " kN"],
+          ["Módulo do momento ‖M‖", fmt(area) + " kN·m"]
+        ];
+        steps.splice(0, steps.length, "r = " + tuple(u, 3) + " m", "F = " + tuple(v, 3) + " kN");
+        const alignedZ = n[0] === 0 && n[1] === 0;
+        note = area === 0 ? "A força não produz giro em torno do apoio."
+          : alignedZ ? (n[2] < 0 ? "−z indica giro horário" : "+z indica giro anti-horário") + " para quem olha de frente para o plano xy, do lado de +z."
+          : "A direção e o sentido de M indicam o eixo de giro pela regra da mão direita.";
+        summary.textContent = "r vai do apoio ao ponto de aplicação, F é a força, e M é o momento da força no apoio.";
+      }
     }
 
     const equation = document.createElement("p");
@@ -821,6 +972,7 @@ r = Cross(v, u)</code></pre>
     });
     readout.replaceChildren(equation, ...calculations, list, explanation);
     updateCommands(u, v, area);
+    if (!drag) saveScene();
   }
 
   function updateCommands(u, v, area) {
@@ -828,6 +980,12 @@ r = Cross(v, u)</code></pre>
     const lifted = op === "cross" || dim === 3;
     const point = lifted ? "(0, 0, 0)" : "(0, 0)";
     const commands = ["u = " + vector(u.slice(0, lifted ? 3 : 2)), "v = " + vector(v.slice(0, lifted ? 3 : 2))];
+    if (beam) {
+      byId("geo-live").textContent = [
+        "r = " + vector(u), "f = " + vector(v), "m = Cross(r, f)", "Length(m)"
+      ].join("\n");
+      return;
+    }
     if (op === "dot") {
       commands.push("d = u * v");
       if (magnitude(u) > 0 && magnitude(v) > 0) commands.push("a = acos(d / (Length(u) * Length(v)))");
@@ -856,12 +1014,24 @@ r = Cross(v, u)</code></pre>
     byId("show-triangle").parentElement.hidden = op === "dot";
     byId("full-normal").parentElement.hidden = op !== "cross" || dim === 2;
     byId("orbit-controls").hidden = dim === 2;
-    byId("stage-title").textContent = modeTitle[op] + (dim === 2 ? " no plano xy" : " no espaço");
+    byId("stage-title").textContent = beam ? "Momento da força na viga" : modeTitle[op] + (dim === 2 ? " no plano xy" : " no espaço");
+    byId("u-legend").textContent = beam ? "r · posição (m)" : "u";
+    byId("v-legend").textContent = beam ? "F · força (kN)" : "v";
+    byId("u-field").textContent = beam ? "r" : "u";
+    byId("v-field").textContent = beam ? "F" : "v";
+    coords.forEach((inputs, index) => inputs.forEach((input, axis) => {
+      const name = beam ? (index === 0 ? "r, em metros" : "F, em quilonewtons") : (index === 0 ? "u" : "v");
+      input.setAttribute("aria-label", "Componente " + "xyz"[axis] + " de " + name);
+    }));
+    byId("swap").hidden = beam;
+    byId("show-sum").parentElement.hidden = beam || op === "dot";
+    byId("show-triangle").parentElement.hidden = beam || op === "dot";
     const resultLegend = byId("result-legend");
     resultLegend.textContent = op === "dot" ? "p = projeção de u sobre v" : op === "cross" ? "n = u × v" : "s = u + v";
+    if (beam) resultLegend.textContent = "M = r × F · momento (kN·m)";
     resultLegend.classList.toggle("s", op === "sum");
     resultLegend.hidden = op === "sum" && !layers.sum;
-    byId("sum-legend").hidden = op !== "cross" || !layers.sum;
+    byId("sum-legend").hidden = beam || op !== "cross" || !layers.sum;
     byId("diff-legend").hidden = op !== "sum" || !layers.diff;
     byId("dim-note").textContent = dim === 2 ? "Componentes de −20 a 20, com até duas casas decimais. No plano, z vale zero." : "Componentes de −20 a 20, com até duas casas decimais. Arraste o desenho para girar.";
     update();
@@ -869,6 +1039,8 @@ r = Cross(v, u)</code></pre>
 
   function chooseExample(key) {
     const example = examples[key];
+    beam = key === "beam";
+    setTouchInteraction(false);
     op = example.op;
     dim = example.dim;
     resetCamera();
@@ -887,15 +1059,24 @@ r = Cross(v, u)</code></pre>
   all("[data-op]").forEach(button => button.addEventListener("click", () => {
     if (button.dataset.op === op) return;
     op = button.dataset.op;
+    beam = false;
     customize();
   }));
   all("button[data-mode]").forEach(button => button.addEventListener("click", () => {
     if (Number(button.dataset.mode) === dim) return;
     dim = Number(button.dataset.mode);
+    beam = false;
+    setTouchInteraction(false);
     resetCamera();
     customize();
   }));
   coords.flat().forEach(input => {
+    const message = document.createElement("span");
+    message.id = input.id + "-error";
+    message.className = "field-error";
+    message.hidden = true;
+    input.setAttribute("aria-describedby", message.id);
+    input.after(message);
     input.addEventListener("input", () => {
       byId("preset").value = "custom";
       update();
@@ -911,8 +1092,9 @@ r = Cross(v, u)</code></pre>
   });
   all("[data-example]").forEach(button => button.addEventListener("click", () => {
     chooseExample(button.dataset.example);
-    byId("laboratorio").scrollIntoView();
-    byId("preset").focus({preventScroll: true});
+    const title = byId("stage-title");
+    title.focus({preventScroll: true});
+    title.scrollIntoView({block: "start"});
   }));
   const layerInputs = {
     grid: byId("show-grid"), sum: byId("show-sum"), diff: byId("show-diff"),
@@ -924,6 +1106,70 @@ r = Cross(v, u)</code></pre>
   }));
 
   const camera = byId("camera");
+  const preset = byId("preset");
+  const layout = matchMedia("(max-width: 850px)");
+  const labInputs = byId("lab-inputs");
+  const labPanel = document.querySelector(".lab");
+  const labControls = labPanel.querySelector(".controls");
+
+  function arrangeLab() {
+    (layout.matches ? labPanel : labControls).prepend(labInputs);
+  }
+
+  layout.addEventListener("change", arrangeLab);
+  arrangeLab();
+
+  function setTouchInteraction(active) {
+    touchActive = active;
+    lab.classList.toggle("touch-active", active);
+    const control = byId("touch-toggle");
+    control.setAttribute("aria-pressed", active);
+    control.textContent = active ? "Liberar rolagem da página" : "Ativar interação por toque";
+  }
+
+  byId("touch-toggle").addEventListener("click", () => setTouchInteraction(!touchActive));
+
+  function saveScene() {
+    if (hasInputError) return;
+    storeState(sceneKey, {
+      op, dim, beam, zoom, view, layers, preset: preset.value, camera: camera.value,
+      vectors: coords.map(inputs => inputs.map(input => {
+        const value = input.valueAsNumber;
+        return Number.isFinite(value) && Math.abs(value) <= 20 ? Math.round(value * 100) / 100 : 0;
+      }))
+    });
+  }
+
+  function restoreScene() {
+    const saved = loadState(sceneKey);
+    const validVector = vector => Array.isArray(vector) && vector.length === 3 &&
+      vector.every(value => Number.isFinite(value) && Math.abs(value) <= 20 && Math.abs(value * 100 - Math.round(value * 100)) < 1e-8);
+    if (!saved || !Object.hasOwn(modeTitle, saved.op) || ![2, 3].includes(saved.dim) ||
+        !Array.isArray(saved.vectors) || saved.vectors.length !== 2 || !saved.vectors.every(validVector)) return false;
+    op = saved.op;
+    dim = saved.dim;
+    beam = saved.beam === true && op === "cross" && dim === 3;
+    if (saved.view && Number.isFinite(saved.view.yaw) && Number.isFinite(saved.view.pitch)) {
+      view = {yaw: saved.view.yaw, pitch: Math.max(-Math.PI / 2, Math.min(Math.PI / 2, saved.view.pitch))};
+    }
+    zoom = Number.isFinite(saved.zoom) ? Math.max(.45, Math.min(3, saved.zoom)) : 1;
+    byId("zoom-level").textContent = Math.round(zoom * 100) + "%";
+    camera.value = Object.hasOwn(views, saved.camera) || saved.camera === "custom" ? saved.camera : "oblique";
+    preset.value = Object.hasOwn(examples, saved.preset) ? saved.preset : "custom";
+    Object.entries(layerInputs).forEach(([key, input]) => {
+      if (typeof saved.layers?.[key] === "boolean") layers[key] = saved.layers[key];
+      input.checked = layers[key];
+    });
+    saved.vectors.forEach((values, index) => values.forEach((value, axis) => coords[index][axis].value = value));
+    sync();
+    return true;
+  }
+
+  byId("reset-lab").addEventListener("click", () => {
+    Object.assign(layers, defaultLayers);
+    Object.entries(layerInputs).forEach(([key, input]) => {input.checked = layers[key];});
+    chooseExample("dot");
+  });
   function resetCamera() {
     view = {...initialView};
     camera.value = "oblique";
@@ -935,6 +1181,7 @@ r = Cross(v, u)</code></pre>
     zoom = Math.max(.45, Math.min(3, zoom * 1.18 ** direction));
     byId("zoom-level").textContent = Math.round(zoom * 100) + "%";
     redraw();
+    saveScene();
   }
 
   function orbit(yaw, pitch = 0) {
@@ -942,17 +1189,20 @@ r = Cross(v, u)</code></pre>
     view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, view.pitch + pitch));
     camera.value = "custom";
     redraw();
+    if (!drag) saveScene();
   }
 
   camera.addEventListener("change", () => {
     view = {...views[camera.value]};
     redraw();
+    saveScene();
   });
   all("[data-turn]").forEach(button => button.addEventListener("click", () => orbit(Number(button.dataset.turn) * Math.PI / 8)));
   all("[data-zoom]").forEach(button => button.addEventListener("click", () => changeZoom(Number(button.dataset.zoom))));
   byId("reset-view").addEventListener("click", () => {
     resetCamera();
     redraw();
+    saveScene();
   });
   lab.addEventListener("wheel", event => {
     if (document.activeElement !== lab || !event.deltaY) return;
@@ -970,7 +1220,8 @@ r = Cross(v, u)</code></pre>
     }
   });
   lab.addEventListener("pointerdown", event => {
-    if (event.button !== 0 || drag || !scene || !labGeometry) return;
+    if (event.button !== 0 || drag || !scene || !labGeometry || hasInputError) return;
+    if (event.pointerType === "touch" && !touchActive) return;
     lab.focus({preventScroll: true});
     drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
     if (dim === 2) {
@@ -1006,6 +1257,7 @@ r = Cross(v, u)</code></pre>
   lab.addEventListener("lostpointercapture", () => {
     drag = null;
     redraw();
+    saveScene();
   });
 
   const questions = [
@@ -1016,7 +1268,16 @@ r = Cross(v, u)</code></pre>
     {topic: "Área do triângulo", prompt: "Os lados a partir de um vértice são u = (4; 0; 0) e v = (2; 3; 0). Qual é a área do triângulo?", fields: ["Área (unid.²)"], values: [6], hint: "A área do triângulo é metade do módulo do produto vetorial.", answer: "u × v = (0; 0; 12). O paralelogramo tem área 12, então o triângulo tem área 6."},
     {topic: "Área orientada", prompt: "No plano xy, tome u = (1; 2) e v = (3; 1). Qual é a componente z de v × u?", fields: ["Componente z"], values: [5], hint: "A ordem pedida é v × u. Calcule vₓuᵧ − vᵧuₓ.", answer: "3 × 2 − 1 × 1 = 5. A normal aponta para +z e a área é 5."}
   ];
-  const solved = new Set();
+  const savedProgress = loadState(progressKey);
+  const solved = new Set(Array.isArray(savedProgress)
+    ? savedProgress.filter(index => Number.isInteger(index) && index >= 0 && index < questions.length)
+    : []);
+
+  function updateProgress() {
+    byId("progress").value = solved.size;
+    byId("progress-text").textContent = solved.size + " de " + questions.length + " resolvidos";
+    byId("reset-quiz").disabled = solved.size === 0 && !all(".exercise input").some(input => input.value);
+  }
   const decimal = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
   function parseAnswer(text) {
     const parts = text.replaceAll(",", ".").replaceAll("−", "-").trim().split("/").map(part => part.trim());
@@ -1028,7 +1289,7 @@ r = Cross(v, u)</code></pre>
   questions.forEach((question, index) => {
     const form = document.createElement("form");
     form.className = "exercise";
-    form.innerHTML = '<h3></h3><p></p><div class="answers"></div><div class="actions"><button type="submit">Conferir</button><button type="button" class="hint" aria-expanded="false">Dica</button></div><p class="hint-text" hidden></p><p class="feedback" role="status"></p>';
+    form.innerHTML = '<h3></h3><p></p><div class="answers"></div><div class="actions"><button type="submit">Conferir</button><button type="button" class="hint" aria-expanded="false">Dica</button></div><p class="hint-text" hidden></p><p class="feedback" role="status"></p><details class="resolution"><summary>Ver resolução</summary><p></p></details>';
     form.querySelector("h3").textContent = question.topic;
     form.querySelector("p").textContent = question.prompt;
     const hint = form.querySelector(".hint");
@@ -1040,32 +1301,77 @@ r = Cross(v, u)</code></pre>
       hintText.hidden = !hintText.hidden;
       hint.setAttribute("aria-expanded", !hintText.hidden);
     });
-    const inputs = question.fields.map(field => {
+    const resolution = form.querySelector(".resolution");
+    resolution.querySelector("p").textContent = question.answer;
+    const inputs = question.fields.map((field, axis) => {
       const label = document.createElement("label");
       const input = document.createElement("input");
       input.type = "text";
       input.autocomplete = "off";
-      label.append(field, input);
+      const message = document.createElement("span");
+      message.className = "field-error";
+      message.id = "answer-error-" + index + "-" + axis;
+      message.hidden = true;
+      input.setAttribute("aria-describedby", message.id);
+      input.addEventListener("input", () => {
+        input.removeAttribute("aria-invalid");
+        message.hidden = true;
+        updateProgress();
+      });
+      label.append(field, input, message);
       form.querySelector(".answers").append(label);
       return input;
     });
     const feedback = form.querySelector(".feedback");
+    if (solved.has(index)) {
+      feedback.classList.add("ok");
+      feedback.textContent = "Resolvido anteriormente.";
+    }
     form.addEventListener("submit", event => {
       event.preventDefault();
-      const values = inputs.map(input => parseAnswer(input.value));
-      const valid = values.every(Number.isFinite);
-      const correct = valid && values.every((value, axis) => Math.abs(value - question.values[axis]) < 1e-8);
+      const errors = inputs.map((input, axis) => {
+        const value = parseAnswer(input.value);
+        const error = !Number.isFinite(value) ? "Informe um número ou uma fração válida."
+          : Math.abs(value - question.values[axis]) >= 1e-8 ? "Revise este valor." : "";
+        const message = byId(input.getAttribute("aria-describedby"));
+        message.textContent = error;
+        message.hidden = !error;
+        if (error) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+        return error;
+      });
+      const correct = errors.every(error => !error);
       feedback.classList.toggle("ok", correct);
       if (correct) {
         solved.add(index);
+        storeState(progressKey, [...solved]);
         feedback.textContent = "Correto. " + question.answer;
       } else {
-        feedback.textContent = valid ? "Revise a conta e tente novamente. A dica pode ajudar." : "Preencha cada campo com um número ou uma fração válida.";
+        const fields = question.fields.filter((_, axis) => errors[axis]);
+        const names = new Intl.ListFormat("pt-BR", {type: "conjunction"}).format(fields);
+        feedback.textContent = "Confira " + names + ". " + question.hint;
       }
-      byId("progress").value = solved.size;
-      byId("progress-text").textContent = solved.size + " de " + questions.length + " resolvidos";
+      updateProgress();
     });
     byId("quiz").append(form);
+  });
+
+  updateProgress();
+  byId("reset-quiz").addEventListener("click", () => {
+    solved.clear();
+    storeState(progressKey, []);
+    all(".exercise").forEach(form => {
+      form.reset();
+      form.querySelector(".feedback").textContent = "";
+      form.querySelector(".feedback").classList.remove("ok");
+      form.querySelector(".hint-text").hidden = true;
+      form.querySelector(".hint").setAttribute("aria-expanded", "false");
+      form.querySelector(".resolution").open = false;
+      form.querySelectorAll("input").forEach(input => input.removeAttribute("aria-invalid"));
+      form.querySelectorAll(".field-error").forEach(message => {message.hidden = true;});
+    });
+    updateProgress();
+    document.querySelector(".exercise input").focus();
   });
 
   all("[data-copy]").forEach(button => button.addEventListener("click", async () => {
@@ -1084,10 +1390,75 @@ r = Cross(v, u)</code></pre>
     }
   }));
 
+  const theme = byId("theme-toggle");
+  const root = document.documentElement;
+  function setTheme(mode) {
+    root.dataset.theme = mode;
+    theme.textContent = mode === "dark" ? "Modo claro" : "Modo escuro";
+  }
+  setTheme(root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  theme.hidden = false;
+  theme.addEventListener("click", () => {
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    try { localStorage.setItem("vetores:tema", root.dataset.theme); } catch {}
+  });
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const replay = byId("replay-cover");
   const cover = calculate([2.7, 0, 0], [.7, 2.6, .35]);
-  chooseExample("dot");
+  let coverView = initialView;
+  let animationFrame = 0;
+
+  function drawCover() {
+    plot(hero, cover, "cross", 3, coverView, {grid: true});
+  }
+
+  function playCover() {
+    if (reducedMotion.matches) return;
+    cancelAnimationFrame(animationFrame);
+    const start = performance.now();
+    const animate = now => {
+      const progress = Math.min(Math.max((now - start) / 2200, 0), 1);
+      const remaining = (1 - progress) ** 3;
+      coverView = {yaw: initialView.yaw - .72 * remaining, pitch: initialView.pitch + .18 * remaining};
+      drawCover();
+      if (progress < 1) animationFrame = requestAnimationFrame(animate);
+    };
+    animationFrame = requestAnimationFrame(animate);
+  }
+
+  function setMotionControls() {
+    replay.hidden = reducedMotion.matches;
+    if (reducedMotion.matches) {
+      cancelAnimationFrame(animationFrame);
+      coverView = initialView;
+      drawCover();
+    }
+  }
+
+  replay.addEventListener("click", playCover);
+  reducedMotion.addEventListener("change", setMotionControls);
+  setMotionControls();
+  if ("IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        if (!reducedMotion.matches) entry.target.classList.add("section-enter");
+        reveal.unobserve(entry.target);
+      });
+    }, {threshold: .15});
+    all("main section > .wrap > .section-head").forEach(heading => reveal.observe(heading));
+    const coverObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      playCover();
+      coverObserver.disconnect();
+    }, {threshold: .2});
+    coverObserver.observe(hero);
+  }
+
+  if (!restoreScene()) chooseExample("dot");
   const resize = new ResizeObserver(() => {
-    plot(hero, cover, "cross", 3, initialView, {grid: true});
+    drawCover();
     redraw();
   });
   resize.observe(hero);

@@ -15,6 +15,8 @@ Material interativo sobre **produto escalar e produto vetorial** para quem está
 
 Baixe o arquivo [index.html](index.html) e abra-o no navegador. O laboratório e os exercícios funcionam offline. Os links externos para o GeoGebra e as referências precisam de internet.
 
+O navegador guarda o tema, a última cena e o progresso nos exercícios. Use os botões do laboratório e dos exercícios para reiniciar. A página também tem um link de suporte por e-mail.
+
 ## Identificação acadêmica
 
 - **Instituição** · UNASP – SP
