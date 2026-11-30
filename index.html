@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aprenda produto escalar e produto vetorial com exemplos, exercícios e um laboratório interativo em 2D e 3D.">
+<title>Produto escalar e produto vetorial | Laboratório de vetores</title>
+<style>
+:root{color-scheme:light;--paper:#f6f5ef;--white:#fffef9;--ink:#172524;--muted:#51615e;--line:#d5dbd1;--dark:#102b2a;--dark-2:#143534;--mint:#baf4c9;--green:#14644e;--u:#f8ae79;--v:#92d6ff;--n:#baf4c9;--small:.9rem;--mono:Consolas,"Courier New",monospace;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;font:1rem/1.6 system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em}
+h1{font-size:clamp(2.65rem,5.2vw,4.8rem);font-weight:690}
+h2{font-size:clamp(2rem,4.5vw,3.55rem);font-weight:680}
+h3{font-size:1.35rem;letter-spacing:-.025em}
+p+p{margin-top:.75rem}
+a{color:var(--green);text-underline-offset:.2em}
+button,input,select{font:inherit}
+button,.button{min-height:42px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:.5rem .8rem;font-size:var(--small);font-weight:650;cursor:pointer}
+button:hover{border-color:var(--green);background:#eaf5e9}
+:focus-visible{outline:3px solid #248e75;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1160px,calc(100% - 3rem));margin-inline:auto}
+.top{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;gap:1rem;align-items:center;min-height:62px}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--ink);font-weight:740;text-decoration:none;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--dark);color:var(--mint);font:700 1.1rem var(--mono)}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem}
+nav a{font-size:var(--small);color:var(--muted);font-weight:650;text-decoration:none}
+nav a:hover{color:var(--green);text-decoration:underline}
+.hero{background:var(--dark);color:var(--white);padding:clamp(2.6rem,7vw,6.2rem) 0}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.kicker{font:700 .82rem/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--green)}
+.hero .kicker,.hero h1 em{color:var(--mint)}
+.hero h1{margin:.65rem 0 1.15rem}
+.hero h1 em{font-style:normal}
+.hero p:not(.kicker){color:#d3e0d9;max-width:42ch;font-size:1.07rem}
+.button{display:inline-flex;align-items:center;text-decoration:none}
+.hero .button{background:var(--mint);border-color:var(--mint);margin-top:1.4rem;padding:.65rem 1rem}
+.hero .button:hover{background:#e1ffe7}
+.hero-figure{border:1px solid #476463;border-radius:var(--radius);overflow:hidden;background:var(--dark-2)}
+.hero-figure canvas{width:100%;height:clamp(240px,31vw,360px);display:block}
+.hero-figure figcaption{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;padding:.8rem 1.05rem;color:#e1eee8;border-top:1px solid #476463;font-size:var(--small)}
+.key{display:inline-flex;align-items:center;gap:.45rem}
+.key::before{content:"";width:16px;height:3px;border-radius:3px;background:var(--key)}
+.key.u{--key:var(--u)}.key.v{--key:var(--v)}.key.n{--key:var(--n)}
+section{padding:clamp(2.65rem,6vw,5.4rem) 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;gap:.55rem;margin-bottom:1.6rem}
+.section-head p:not(.kicker){color:var(--muted);max-width:68ch}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.prelude{padding:1rem 1.25rem;border-left:3px solid var(--green);background:#e8eee4;margin-bottom:1.25rem}
+.card,.exercise,details{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.card{padding:clamp(1rem,2.7vw,1.75rem)}
+.card h3{margin-bottom:.65rem}
+.card p{color:var(--muted)}
+.formula{font:600 .98rem/1.65 var(--mono);background:#e9eee5;color:#163b31;overflow-wrap:anywhere;border-radius:8px;padding:.65rem .8rem;margin:.8rem 0}
+.card ul{padding-left:1.2rem;margin:.85rem 0 0}
+.compare{width:100%;border-collapse:collapse;text-align:left;font-size:var(--small)}
+.compare th,.compare td{border-bottom:1px solid var(--line);padding:.65rem .6rem;vertical-align:top}
+.compare th{color:var(--green)}
+.compare tr:last-child th,.compare tr:last-child td{border-bottom:0}
+.table-box{overflow:auto}
+.lab{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white)}
+.stage{background:var(--dark-2);color:var(--white);display:flex;flex-direction:column;min-width:0}
+.stage-head,.stage-footer{padding:.85rem 1.1rem}
+.stage-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center;border-bottom:1px solid #41615e;flex-wrap:wrap}
+.stage-head span{font-weight:650}
+.stage-head button{background:#1e4544;color:var(--white);border-color:#547371;min-height:38px;padding:.3rem .6rem}
+.stage-head button:hover{background:#305756}
+.stage canvas{width:100%;height:clamp(300px,34vw,425px);display:block}
+.stage canvas.orbit{cursor:grab;touch-action:none}
+.stage canvas.orbit:active{cursor:grabbing}
+.stage-footer{border-top:1px solid #41615e;font-size:var(--small)}
+.stage-footer p{color:#d0e0d9;margin-top:.5rem}
+.legend,.actions,.switch{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.legend{gap:.5rem 1.15rem}
+.controls{padding:clamp(1rem,2.4vw,1.55rem);min-width:0}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend,.control-title{font-size:var(--small);font-weight:700;margin-bottom:.35rem}
+.switch{margin-bottom:.9rem}
+.switch button[aria-pressed=true]{background:var(--dark);color:var(--white);border-color:var(--dark)}
+.coord{display:grid;gap:.45rem;grid-template-columns:1.15rem repeat(3,minmax(0,1fr));align-items:center;margin-top:.45rem}
+.coord[data-mode="2"]{grid-template-columns:1.15rem repeat(2,minmax(0,1fr))}
+.coord label{font-weight:650;font-size:var(--small)}
+.coord strong{align-self:end;padding-bottom:.45rem}
+.coord input,.exercise input,.controls select{width:100%;min-width:0;display:block;border:1px solid #aebbb1;border-radius:8px;background:var(--white);color:var(--ink);padding:.45rem .55rem}
+.coord input{font-variant-numeric:tabular-nums}
+.controls .actions{margin-top:.8rem}
+.control-note{font-size:var(--small);color:var(--muted);margin:.45rem 0 .8rem}
+.readout{background:#e9eee5;padding:.8rem .95rem;border-radius:10px}
+.readout dl{display:grid;gap:.4rem;margin:0}
+.readout dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .7rem}
+.readout dt{font-size:var(--small);color:#3b4d46}
+.readout dd{margin:0;font:700 .92rem/1.55 var(--mono);overflow-wrap:anywhere}
+.readout p{margin-top:.55rem;font-size:var(--small)}
+.readout .live-formula{padding-bottom:.45rem;border-bottom:1px solid #cad5c9;margin:0 0 .55rem;font-family:var(--mono);overflow-wrap:anywhere}
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.lesson{display:flex;flex-direction:column;gap:.9rem}
+.lesson ol{margin:0;padding-left:1.25rem}
+.lesson li+li{margin-top:.55rem}
+.lesson .formula{margin:0}
+.lesson .button{align-self:flex-start;margin-top:auto}
+.callout{background:#e9eee5;border-radius:10px;padding:.8rem .95rem}
+.exercises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.exercise{padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.65rem}
+.exercise label:not(.sr){font-size:var(--small);font-weight:700}
+.answers{display:flex;gap:.55rem;align-items:flex-end}
+.answers label{flex:1;min-width:0}
+.exercise .actions{margin-top:auto}
+.feedback{font-size:var(--small);font-weight:650;color:#9a3828}
+.feedback.ok{color:#14644e}
+progress{width:min(260px,100%);height:.75rem;accent-color:var(--green)}
+.progress-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem;margin:0 0 1rem;font-size:var(--small)}
+details{padding:.95rem 1.15rem}
+details+details{margin-top:.75rem}
+summary{font-weight:700;cursor:pointer}
+details p{margin-top:.5rem}
+.geos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+pre{background:#e9eee5;padding:.8rem;border-radius:8px;overflow:auto;font:.86rem/1.65 var(--mono);margin:.75rem 0}
+.checks{margin:.8rem 0 0}.copy-status{font-size:var(--small);margin-left:.4rem}.intro details+details{margin-top:0}
+footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:850px){.hero-grid,.lab{grid-template-columns:1fr}.hero-grid{max-width:640px}.hero-figure canvas{height:280px}}
+@media(max-width:640px){html{scroll-padding-top:7rem}.wrap{width:calc(100% - 2rem)}.top .wrap{display:block;padding-block:.55rem}.brand{margin-bottom:.35rem}nav{gap:.25rem .85rem}.intro,.lessons,.exercises,.geos{grid-template-columns:1fr}.hero-figure figcaption{gap:.35rem .75rem}.stage canvas{height:300px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.hero .button,.lesson button,.stage-head button,.controls>fieldset,.controls>.actions,.controls>label,.controls>select,.control-note,.exercise button,.copy{display:none}.wrap{width:100%}.hero{padding:1rem}.hero-grid,.lab,.lessons,.geos{grid-template-columns:1fr 1fr}section{padding:1rem 0}.card,.exercise,.lab,details{break-inside:avoid}}
+.applications,.techniques{margin-top:2.15rem}
+.applications .section-head h3,.techniques .section-head h3{font-size:clamp(1.55rem,3vw,2.15rem)}
+.applications .kicker{color:var(--green)}
+.applications .lesson h3{margin-bottom:0}
+.applications .lesson p+p{margin-top:0}
+.lesson-actions{margin-top:auto}
+.source{color:var(--muted);font-size:var(--small)}
+.techniques .source,.techniques button{margin-top:.75rem}
+.aligned-products{max-width:42rem;margin-top:.65rem}
+.sarrus{width:max-content;max-width:100%;font-size:1rem}
+@media print{.applications button,.techniques button{display:none}}
+.stage-head{display:grid;justify-content:stretch}
+.stage-head .view-actions{gap:.35rem}
+.stage-head .view-actions button,.stage-head select{min-height:38px}
+.stage-head select{border:1px solid #547371;border-radius:8px;background:#1e4544;color:var(--white);padding:.25rem .4rem;font-size:var(--small)}
+#zoom-level{min-width:3.7ch;text-align:center;font:600 .82rem var(--mono)}
+.stage canvas{touch-action:none}
+.stage canvas:focus-visible{outline-offset:-3px}
+.stage canvas.planar{cursor:crosshair}
+.detail-panel{margin-top:.8rem;border-radius:10px;padding:.65rem .8rem}
+.detail-panel pre{margin-bottom:.55rem}
+.layer-options{display:flex;flex-wrap:wrap;gap:.35rem .8rem}
+.layer-options label{display:flex;align-items:center;gap:.25rem;color:var(--muted);font-size:var(--small)}
+.layer-options input{accent-color:var(--green);width:1rem;height:1rem}
+.stage .key.s{--key:#f2c6ff}
+.stage .key.diff{--key:#f5da94}
+.breakdown{font-family:var(--mono);overflow-wrap:anywhere}
+.detail-panel .copy-status{display:block;margin:.3rem 0 0}
+@media (min-width:851px){.stage canvas{height:clamp(350px,41vw,530px)}}
+.academic-credit{border-bottom:1px solid var(--line);background:var(--white)}
+.academic-credit .wrap{display:grid;grid-template-columns:1.15fr 1fr 1.35fr;gap:1rem 2rem;padding-block:1.2rem}
+.academic-credit dl,.academic-credit dd,.academic-credit address{margin:0}
+.academic-credit dt{font-size:var(--small);color:var(--muted)}
+.academic-credit dd{font-weight:650}
+.academic-credit address{font-style:normal;color:var(--muted);font-size:var(--small)}
+@media(max-width:640px){.academic-credit .wrap{grid-template-columns:1fr 1fr}.academic-credit .institution{grid-column:1/-1}}
+@media(max-width:360px){.academic-credit .wrap{grid-template-columns:1fr}}
+@media print{.academic-credit{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">↗</span> Laboratório de vetores</a>
+    <nav aria-label="Navegação do material">
+      <a href="#fundamentos">Fundamentos</a><a href="#laboratorio">Laboratório</a><a href="#exemplos">Exemplos</a><a href="#exercicios">Exercícios</a><a href="#geogebra">GeoGebra</a>
+    </nav>
+  </div>
+</header>
+<main id="inicio">
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Geometria analítica · 2D e 3D</p>
+        <h1>Produto escalar<br>e <em>produto<br> vetorial</em></h1>
+        <p>Dois vetores podem revelar um ângulo, uma projeção ou a área de uma figura. Calcule à mão e veja o que o resultado significa no plano e no espaço.</p>
+        <a class="button" href="#laboratorio">Abrir laboratório</a>
+      </div>
+      <figure class="hero-figure">
+        <canvas id="hero-canvas" role="img" aria-label="Dois vetores, u e v, formam um paralelogramo. O vetor normal n é perpendicular à sua superfície."></canvas>
+        <figcaption><span class="key u">u</span><span class="key v">v</span><span class="key n">n = u × v (direção)</span><span>Área = ‖n‖</span></figcaption>
+      </figure>
+    </div>
+  </header>
+  <aside class="academic-credit" aria-label="Identificação acadêmica">
+    <div class="wrap">
+      <div class="institution">
+        <p><strong>UNASP – SP</strong></p>
+        <address>Estrada de Itapecerica, 5859 · CEP 05858-001</address>
+      </div>
+      <dl>
+        <dt>Curso</dt>
+        <dd>Ciências da Computação · 4º semestre</dd>
+        <dt>Professor</dt>
+        <dd>Oliveira Nunes, Marcos</dd>
+      </dl>
+      <dl>
+        <dt>Alunos</dt>
+        <dd>Vinícius Souza Borges</dd>
+        <dd>Erick Ferreira Aleixo</dd>
+      </dl>
+    </div>
+  </aside>
+  <section id="fundamentos">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Fundamentos</p><h2>O que cada produto mede?</h2></div>
+      <div class="prelude"><strong>Antes de calcular.</strong> Um vetor indica um deslocamento. Em u = (2; 1), andamos duas unidades em x e uma em y. Seu comprimento (módulo) é ‖u‖ = √(2² + 1²) = √5. Em 3D, somamos também o quadrado da componente z.</div>
+      <div class="intro">
+        <article class="card">
+          <h3>Produto escalar ·</h3>
+          <p>Multiplique as componentes correspondentes e some. Em 2D, use apenas x e y. O resultado é um número.</p>
+          <div class="formula">u · v = uₓvₓ + uᵧvᵧ + u<sub>z</sub>v<sub>z</sub><br>u · v = ‖u‖ ‖v‖ cos θ</div>
+          <p>Para vetores com comprimento positivo, θ é o menor ângulo entre eles, de 0° a 180°. O sinal do produto indica a abertura:</p>
+          <ul><li><strong>Positivo</strong> para θ menor que 90°.</li><li><strong>Zero</strong> para θ igual a 90°.</li><li><strong>Negativo</strong> para θ maior que 90°.</li></ul>
+        </article>
+        <article class="card">
+          <h3>Produto vetorial ×</h3>
+          <p>Em 3D, u × v produz um vetor perpendicular aos dois vetores de entrada. Quando eles formam um plano, o vetor resultante é normal a esse plano.</p>
+          <div class="formula">u × v = (<br>&nbsp;uᵧv<sub>z</sub> − u<sub>z</sub>vᵧ,<br>&nbsp;u<sub>z</sub>vₓ − uₓv<sub>z</sub>,<br>&nbsp;uₓvᵧ − uᵧvₓ<br>)</div>
+          <p>Seu módulo é ‖u‖ ‖v‖ sen θ para vetores não nulos. Essa é a área do paralelogramo de lados u e v. A área do triângulo é a metade.</p>
+        </article>
+      </div>
+      <div class="table-box">
+        <table class="compare">
+          <thead><tr><th scope="col">Operação</th><th scope="col">Resultado</th><th scope="col">Ao trocar a ordem</th><th scope="col">Quando dá zero</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">u · v</th><td>Número</td><td>O valor se mantém</td><td>Vetores não nulos perpendiculares, ou um vetor é nulo</td></tr>
+            <tr><th scope="row">u × v</th><td>Vetor em 3D</td><td>O vetor troca de sentido quando tem comprimento positivo</td><td>Vetores não nulos paralelos, ou um vetor é nulo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="applications" id="aplicacoes">
+        <div class="section-head">
+          <h3>Onde esses produtos aparecem?</h3>
+          <p>Veja como a mesma conta ajuda a comparar vetores em IA e a entender o efeito de uma força numa viga.</p>
+        </div>
+        <div class="lessons">
+          <article class="card lesson">
+            <p class="kicker">Inteligência artificial · Produto escalar</p>
+            <h3>Como um Transformer compara vetores</h3>
+            <p>Em um Transformer, cada posição gera uma <strong>consulta</strong> q e uma <strong>chave</strong> k. O produto escalar entre uma consulta e cada chave dá uma pontuação inicial de atenção.</p>
+            <p>Imagine uma consulta q = (2; 1) e duas chaves de exemplo, k₁ = (2; 0) e k₂ = (0; 2).</p>
+            <div class="formula">q · k₁ = 2 × 2 + 1 × 0 = 4<br>q · k₂ = 2 × 0 + 1 × 2 = 2</div>
+            <p>A primeira chave recebe a maior pontuação. Na atenção por produto escalar escalonado, o modelo divide as pontuações por √d, onde d é o número de componentes, e usa a função <em>softmax</em> para convertê-las em pesos.</p>
+            <p class="source"><a href="https://proceedings.neurips.cc/paper/7181-attention-is-all-you-need.pdf" target="_blank" rel="noopener">Artigo original do Transformer · seção 3.2.1</a></p>
+            <div class="actions lesson-actions">
+              <button type="button" class="load" data-example="attentionFirst">Testar q com k₁</button>
+              <button type="button" class="load" data-example="attentionSecond">Testar q com k₂</button>
+            </div>
+          </article>
+          <article class="card lesson">
+            <p class="kicker">Engenharia civil · Produto vetorial</p>
+            <h3>Momento de uma força numa viga</h3>
+            <p>Imagine uma viga horizontal ao longo de x, com um apoio na origem. Uma força de 4 kN atua para baixo, a 3 m do apoio. Adote y para cima e +z saindo da tela.</p>
+            <p>O vetor r liga o apoio ao ponto onde a força atua. Para obter o momento da força em relação ao apoio, calcule <strong>M = r × F</strong>.</p>
+            <div class="formula">r = (3; 0; 0) m e F = (0; −4; 0) kN<br>M = (0; 0; 3 × (−4)) = (0; 0; −12) kN·m</div>
+            <p>O módulo é 12 kN·m. O sinal −z indica tendência de giro no sentido horário para quem olha de frente para o plano xy.</p>
+            <p class="source"><a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque" target="_blank" rel="noopener">OpenStax · Momento de uma força</a></p>
+            <div class="actions lesson-actions"><button type="button" class="load" data-example="beam">Ver a direção do momento em 3D</button></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="laboratorio">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Laboratório</p><h2>Mexa nos vetores</h2>
+        <p>Some ou subtraia vetores, encontre projeções ou construa uma normal. Edite as componentes e compare os resultados no plano e no espaço.</p>
+      </div>
+      <noscript><p class="prelude">Ative o JavaScript do navegador para usar o laboratório e conferir suas respostas.</p></noscript>
+      <div class="lab">
+        <figure class="stage">
+          <div class="stage-head">
+            <span id="stage-title">Projeção no plano xy</span>
+            <div class="actions view-actions" aria-label="Controles da câmera">
+              <div class="actions" id="orbit-controls" hidden>
+                <label class="sr" for="camera">Vista da câmera</label>
+                <select id="camera" aria-label="Vista da câmera">
+                  <option value="oblique">Vista oblíqua</option><option value="xy">Plano XY</option><option value="xz">Plano XZ</option><option value="yz">Plano YZ</option><option value="custom" disabled>Vista manual</option>
+                </select>
+                <button type="button" data-turn="-1" aria-label="Girar cena à esquerda">⟲</button>
+                <button type="button" data-turn="1" aria-label="Girar cena à direita">⟳</button>
+              </div>
+              <button type="button" data-zoom="-1" aria-label="Diminuir zoom">−</button>
+              <output id="zoom-level" aria-label="Nível de zoom">100%</output>
+              <button type="button" data-zoom="1" aria-label="Aumentar zoom">+</button>
+              <button type="button" id="reset-view">Reenquadrar</button>
+            </div>
+          </div>
+          <canvas id="lab-canvas" tabindex="0" role="img" aria-label="Representação cartesiana dos vetores e do resultado" aria-describedby="scene-summary"></canvas>
+          <figcaption class="stage-footer">
+            <div class="legend"><span class="key u">u</span><span class="key v">v</span><span class="key n" id="result-legend">p = projeção de u sobre v</span><span class="key s" id="sum-legend" hidden>u + v</span><span class="key diff" id="diff-legend" hidden>u − v</span></div>
+            <p id="scene-help">Arraste a ponta de u ou v para mover o vetor. Use − e + para o zoom.</p>
+            <p id="scene-summary">Tracejado entre a ponta de u e a ponta da sua projeção sobre v.</p>
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <fieldset><legend>Operação</legend><div class="switch">
+            <button type="button" data-op="dot" aria-pressed="true">Escalar ·</button>
+            <button type="button" data-op="cross" aria-pressed="false">Vetorial ×</button>
+            <button type="button" data-op="sum" aria-pressed="false">Soma e diferença</button>
+          </div></fieldset>
+          <fieldset><legend>Vista</legend><div class="switch">
+            <button type="button" data-mode="2" aria-pressed="true">Plano 2D</button>
+            <button type="button" data-mode="3" aria-pressed="false">Espaço 3D</button>
+          </div></fieldset>
+          <label class="control-title" for="preset">Exemplo para explorar</label>
+          <select id="preset">
+            <option value="dot">Ângulo de 45° e projeção</option>
+            <option value="cross">Normal e área no espaço</option>
+            <option value="perpendicular">Vetores perpendiculares</option>
+            <option value="parallel">Vetores em sentidos opostos</option>
+            <option value="flat">Área orientada no plano xy</option>
+            <option value="zero">Vetor nulo</option>
+            <option value="sum">Paralelogramo e diagonais em 3D</option>
+            <option value="attentionFirst">Atenção em IA · primeira chave</option>
+            <option value="attentionSecond">Atenção em IA · segunda chave</option>
+            <option value="beam">Engenharia · momento na viga</option>
+            <option value="sarrus">Regra de Sarrus</option>
+            <option value="custom" disabled>Componentes personalizadas</option>
+          </select>
+          <fieldset class="vectors"><legend class="sr">Componentes dos vetores</legend>
+            <div class="coord" data-mode="2"><strong aria-hidden="true">u</strong><label>x <input id="ux" aria-label="Componente x de u" type="number" min="-20" max="20" step=".01" value="2"></label><label>y <input id="uy" aria-label="Componente y de u" type="number" min="-20" max="20" step=".01" value="1"></label><label class="z" hidden>z <input id="uz" aria-label="Componente z de u" type="number" min="-20" max="20" step=".01" value="0" disabled></label></div>
+            <div class="coord" data-mode="2"><strong aria-hidden="true">v</strong><label>x <input id="vx" aria-label="Componente x de v" type="number" min="-20" max="20" step=".01" value="1"></label><label>y <input id="vy" aria-label="Componente y de v" type="number" min="-20" max="20" step=".01" value="3"></label><label class="z" hidden>z <input id="vz" aria-label="Componente z de v" type="number" min="-20" max="20" step=".01" value="0" disabled></label></div>
+          </fieldset>
+          <div class="actions"><button type="button" id="swap">Trocar u e v</button></div>
+          <p class="control-note" id="dim-note">Use componentes entre −20 e 20. No plano, z vale zero.</p>
+          <div class="readout" id="readout" aria-live="polite"></div>
+          <details class="detail-panel">
+            <summary>Camadas do gráfico</summary>
+            <div class="layer-options">
+              <label><input type="checkbox" id="show-grid" checked> Grade e escala</label>
+              <label><input type="checkbox" id="show-sum" checked> Diagonal u + v</label>
+              <label><input type="checkbox" id="show-diff" checked> Diferença u − v</label>
+              <label><input type="checkbox" id="show-triangle"> Triângulo Ouv</label>
+              <label><input type="checkbox" id="full-normal"> Comprimento real da normal</label>
+            </div>
+          </details>
+          <details class="detail-panel">
+            <summary>Comandos GeoGebra desta cena</summary>
+            <p>Use a <a href="https://www.geogebra.org/3d" target="_blank" rel="noopener">Calculadora 3D</a> e cole um comando por linha.</p>
+            <pre id="geo-live"></pre>
+            <button type="button" class="copy" data-copy="geo-live">Copiar comandos</button>
+            <span class="copy-status" role="status"></span>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="exemplos">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Exemplos resolvidos</p><h2>Da conta ao desenho</h2></div>
+      <div class="lessons">
+        <article class="card lesson">
+          <h3>Ângulo e projeção em 2D</h3>
+          <p>Dados u = (2; 1) e v = (1; 3), encontre o ângulo e a projeção de u sobre v.</p>
+          <ol>
+            <li><strong>Multiplique e some.</strong> u · v = 2 × 1 + 1 × 3 = 5.</li>
+            <li><strong>Encontre o ângulo.</strong> ‖u‖ = √5 e ‖v‖ = √10. Então cos θ = 5/(√5 × √10) = 1/√2. Logo θ = 45°.</li>
+            <li><strong>Projete u na direção de v.</strong> Como v · v = 10, a projeção é p = (5/10)v = (0,5; 1,5).</li>
+            <li><strong>Confira o trecho perpendicular.</strong> q = u − p = (1,5; −0,5). Logo q · v = 1,5 − 1,5 = 0.</li>
+          </ol>
+          <div class="formula">p = [(u · v) / (v · v)] v, para v ≠ 0</div>
+          <p class="callout">Imagine a sombra de u sobre a reta de v. O segmento tracejado do laboratório liga a ponta de u ao pé dessa projeção.</p>
+          <button type="button" class="button load" data-example="dot">Ver projeção no laboratório</button>
+        </article>
+        <article class="card lesson">
+          <h3>Vetor normal e área em 3D</h3>
+          <p>Dados u = (1; 0; 2) e v = (0; 3; 1), encontre uma normal ao plano e calcule a área do paralelogramo.</p>
+          <ol>
+            <li><strong>Calcule as componentes de n = u × v.</strong> Em x: 0 × 1 − 2 × 3 = −6. Em y: 2 × 0 − 1 × 1 = −1. Em z: 1 × 3 − 0 × 0 = 3.</li>
+            <li><strong>Confira a perpendicularidade.</strong> n · u = −6 + 6 = 0 e n · v = −3 + 3 = 0.</li>
+            <li><strong>Calcule a área.</strong> ‖n‖ = √(36 + 1 + 9) = √46 ≈ 6,782 unidades². Para o triângulo, divida por 2.</li>
+          </ol>
+          <div class="formula">n = (−6; −1; 3)<br>v × u = (6; 1; −3)</div>
+          <p class="callout"><strong>Regra da mão direita.</strong> Curve os dedos de u em direção a v pelo menor ângulo. O polegar aponta no sentido de u × v.</p>
+          <button type="button" class="button load" data-example="cross">Ver normal no laboratório</button>
+        </article>
+      </div>
+      <div class="intro" style="margin-top:1rem;margin-bottom:0">
+        <details><summary>Como o produto vetorial aparece em 2D?</summary><p>Coloque os vetores do plano xy no espaço com z = 0. O produto vetorial fica (0; 0; uₓvᵧ − uᵧvₓ). Essa última componente é a área orientada. Seu valor absoluto é a área do paralelogramo e seu sinal indica o sentido da normal no eixo z.</p></details>
+        <details><summary>O que muda com o vetor nulo?</summary><p>Se u ou v for nulo, os dois produtos dão zero. O ângulo fica indefinido. A projeção sobre v só está definida quando v é não nulo. Assim, a projeção do vetor nulo sobre uma direção válida é o próprio vetor nulo.</p></details>
+      </div>
+      <div class="techniques" id="tecnicas">
+        <div class="section-head">
+          <h3>Técnicas de resolução</h3>
+          <p>Escolha a técnica pelo que o problema fornece. Abra os exemplos para acompanhar as contas.</p>
+        </div>
+        <details open>
+          <summary>Com coordenadas, alinhe os eixos antes de multiplicar</summary>
+          <p>Se houver soma, subtração ou multiplicação por um número dentro de um parêntese, calcule esse vetor primeiro. Depois, no produto escalar, faça x com x, y com y e z com z. Use parênteses ao substituir componentes negativas.</p>
+          <p>Para encontrar o valor de a que torna (a; 2; −4) e (2; 1 − 2a; 3) perpendiculares, iguale o produto escalar a zero.</p>
+          <div class="table-box">
+            <table class="compare aligned-products">
+              <thead><tr><th scope="col">Eixo</th><th scope="col">Produto</th><th scope="col">Resultado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">x</th><td>a × 2</td><td>2a</td></tr>
+                <tr><th scope="row">y</th><td>2 × (1 − 2a)</td><td>2 − 4a</td></tr>
+                <tr><th scope="row">z</th><td>(−4) × 3</td><td>−12</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula">2a + (2 − 4a) − 12 = 0<br>−2a − 10 = 0 → a = −5</div>
+          <p><strong>Confira substituindo.</strong> Com a = −5, o produto vale (−5) × 2 + 2 × 11 + (−4) × 3 = −10 + 22 − 12 = 0.</p>
+          <p>Se o problema der pontos e pedir um ângulo no vértice A, monte antes os dois vetores que saem de A, fazendo B − A e C − A.</p>
+        </details>
+        <details>
+          <summary>Com módulos e ângulo, distribua o produto escalar</summary>
+          <p>Use u · u = ‖u‖² e u · v = v · u. Assim, você pode abrir os parênteses e substituir os valores dados sem precisar montar as coordenadas.</p>
+          <p>Se ‖u‖ = 4, ‖v‖ = 3 e θ = 60°, então u · v = 4 × 3 × cos 60° = 6. Use esse 6 nos termos em que u multiplica v.</p>
+          <div class="formula">‖u + v‖² = ‖u‖² + 2(u · v) + ‖v‖² = 16 + 12 + 9 = 37<br>‖u − v‖² = ‖u‖² − 2(u · v) + ‖v‖² = 16 − 12 + 9 = 13</div>
+          <p>Os módulos pedidos são √37 e √13. Em (u + v) · (u − v), os termos −u · v e +v · u se cancelam. Sobram 4² − 3² = 7.</p>
+        </details>
+        <details>
+          <summary>Para o produto vetorial, organize as diagonais de Sarrus</summary>
+          <p>Para u = (1; −1; 0) e v = (1; 0; 1), monte o determinante com i, j, k na primeira linha e as componentes de u e v nas linhas seguintes. i, j e k são os vetores unitários dos eixos x, y e z.</p>
+          <pre class="sarrus" aria-label="Determinante com linhas i, j, k; 1, menos 1, 0; e 1, 0, 1. Após a barra se repetem as duas primeiras colunas.">⎡ i   j   k ⎤   i   j
+⎢ 1  −1   0 ⎥   1  −1
+⎣ 1   0   1 ⎦   1   0</pre>
+          <p>As duas colunas repetidas à direita ajudam a ler as diagonais. Some os três produtos descendentes e subtraia a soma dos três ascendentes.</p>
+          <div class="formula">Descendentes: i × (−1) × 1 + j × 0 × 1 + k × 1 × 0 = −i<br>Ascendentes: 1 × (−1) × k + 0 × 0 × i + 1 × 1 × j = −k + j<br>u × v = −i − (−k + j) = −i − j + k = (−1; −1; 1)</div>
+          <p><strong>Confira com o produto escalar.</strong> (−1; −1; 1) · u = −1 + 1 = 0 e (−1; −1; 1) · v = −1 + 1 = 0.</p>
+          <button type="button" class="button load" data-example="sarrus">Conferir o resultado no laboratório</button>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="exercicios">
+    <div class="wrap">
+      <div class="section-head"><p class="kicker">Prática</p><h2>Resolva e confira</h2><p>Faça a conta antes de testar no laboratório. Você pode digitar decimais com vírgula ou ponto e frações como 1/2.</p></div>
+      <div class="progress-row"><progress id="progress" value="0" max="6" aria-label="Exercícios resolvidos"></progress><span id="progress-text" aria-live="polite">0 de 6 resolvidos</span></div>
+      <div class="exercises" id="quiz"></div>
+    </div>
+  </section>
+  <section id="geogebra">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Validação</p><h2>Reproduza no GeoGebra</h2>
+        <p>Digite um comando por vez na barra de entrada. Compare os resultados com a sua conta e gire a cena 3D para observar a normal de outro ponto de vista.</p>
+        <p><a href="https://www.geogebra.org/graphing" target="_blank" rel="noopener">Calculadora gráfica 2D</a> · <a href="https://www.geogebra.org/3d" target="_blank" rel="noopener">Calculadora 3D</a></p>
+      </div>
+      <div class="geos">
+        <article class="card">
+          <h3>Projeção no plano</h3>
+          <pre id="geo-dot"><code>u = Vector((2, 1))
+v = Vector((1, 3))
+d = u * v
+a = acos(d / (Length(u) * Length(v)))
+p = (d / (v * v)) * v
+q = u - p
+c = q * v</code></pre>
+          <button type="button" class="copy" data-copy="geo-dot">Copiar comandos 2D</button>
+          <span class="copy-status" role="status"></span>
+          <p class="checks">Confira d = 5, a = 45°, p = (0,5; 1,5) e c = 0.</p>
+        </article>
+        <article class="card">
+          <h3>Normal e área no espaço</h3>
+          <pre id="geo-cross"><code>u = Vector((1, 0, 2))
+v = Vector((0, 3, 1))
+n = Cross(u, v)
+O = (0, 0, 0)
+P = Polygon(O, O + u, O + u + v, O + v)
+s = Area(P)
+m = Length(n)
+r = Cross(v, u)</code></pre>
+          <button type="button" class="copy" data-copy="geo-cross">Copiar comandos 3D</button>
+          <span class="copy-status" role="status"></span>
+          <p class="checks">Confira s = m ≈ 6,782 e compare o sentido de r com o de n.</p>
+        </article>
+      </div>
+      <div class="prelude" style="margin-top:1rem;margin-bottom:0"><strong>Para documentar a atividade em equipe.</strong> Registre as contas e salve os links ou as capturas das duas construções. Explique o que muda ao trocar a ordem dos vetores. Se usar IA para tirar dúvidas, registre a pergunta, a resposta e como o grupo a verificou.</div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Atividades 3 e 5 da <cite>Lista 4</cite>. <a href="https://geogebra.github.io/docs/manual/en/commands/Cross/" target="_blank" rel="noopener">Manual do produto vetorial no GeoGebra</a>.</div></footer>
+<script>
+(function labScript() {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const origin = [0, 0, 0];
+  const axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const initialView = {yaw: .57, pitch: .59};
+  const colors = {u: "#f8ae79", v: "#92d6ff", n: "#baf4c9", s: "#f2c6ff", diff: "#f5da94", axis: "#a0bbb4", grid: "#2d4e4c"};
+  const examples = {
+    dot: {op: "dot", dim: 2, u: [2, 1, 0], v: [1, 3, 0]},
+    cross: {op: "cross", dim: 3, u: [1, 0, 2], v: [0, 3, 1]},
+    perpendicular: {op: "dot", dim: 2, u: [3, 0, 0], v: [0, 2, 0]},
+    parallel: {op: "cross", dim: 3, u: [2, 1, 1], v: [-4, -2, -2]},
+    flat: {op: "cross", dim: 2, u: [3, 0, 0], v: [1, 2, 0]},
+    zero: {op: "dot", dim: 2, u: [2, 1, 0], v: [0, 0, 0]},
+    sum: {op: "sum", dim: 3, u: [3, 1, 1], v: [1, 3, 2]},
+    attentionFirst: {op: "dot", dim: 2, u: [2, 1, 0], v: [2, 0, 0]},
+    attentionSecond: {op: "dot", dim: 2, u: [2, 1, 0], v: [0, 2, 0]},
+    beam: {op: "cross", dim: 3, u: [3, 0, 0], v: [0, -4, 0]},
+    sarrus: {op: "cross", dim: 3, u: [1, -1, 0], v: [1, 0, 1]}
+  };
+  const lab = byId("lab-canvas");
+  const hero = byId("hero-canvas");
+  const coords = ["u", "v"].map(vector => ["x", "y", "z"].map(axis => byId(vector + axis)));
+  const formatter = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 4, useGrouping: false});
+  const fmt = value => formatter.format(Math.abs(value) < 5e-5 ? 0 : value).replace("-", "−");
+  const tuple = (value, dim) => "(" + value.slice(0, dim).map(fmt).join("; ") + ")";
+  const round = value => Math.round(value * 1e8) / 1e8;
+  const add = (u, v) => u.map((value, index) => value + v[index]);
+  const sub = (u, v) => u.map((value, index) => value - v[index]);
+  const mult = (u, scalar) => u.map(value => value * scalar);
+  const magnitude = u => Math.hypot(...u);
+  const dot = (u, v) => round(u.reduce((sum, value, index) => sum + value * v[index], 0));
+  const cross = (u, v) => [
+    round(u[1] * v[2] - u[2] * v[1]),
+    round(u[2] * v[0] - u[0] * v[2]),
+    round(u[0] * v[1] - u[1] * v[0])
+  ];
+  let op = "dot";
+  let dim = 2;
+  let view = {...initialView};
+  let scene;
+  let drag;
+  let zoom = 1;
+  let labGeometry;
+  const views = {oblique: initialView, xy: {yaw: 0, pitch: Math.PI / 2}, xz: {yaw: 0, pitch: 0}, yz: {yaw: -Math.PI / 2, pitch: 0}};
+  const modeTitle = {dot: "Projeção", cross: "Normal e área", sum: "Soma e diferença"};
+  const layers = {grid: true, sum: true, diff: true, triangle: false, normal: false};
+
+  function calculate(u, v) {
+    const d = dot(u, v);
+    const n = cross(u, v);
+    const area = magnitude(n);
+    const hasAngle = magnitude(u) > 0 && magnitude(v) > 0;
+    const angle = hasAngle ? Math.atan2(area, d) : null;
+    const p = magnitude(v) > 0 ? mult(v, d / dot(v, v)) : null;
+    return {u, v, d, n, area, angle, p};
+  }
+
+  function plot(canvas, data, mode, dimension, camera, options = {grid: true}) {
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!width || !height) return false;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    if (!data) return false;
+
+    const {u, v, n, area, angle, p} = data;
+    const vectorSize = Math.max(magnitude(u), magnitude(v), 1);
+    const shownLength = options.normal ? area : Math.min(area, vectorSize * 1.65);
+    const shortened = mode === "cross" && dimension === 3 && area > shownLength;
+    const normal = shortened ? mult(n, shownLength / area) : n;
+    const flat = dimension === 2;
+    const cyaw = Math.cos(camera.yaw);
+    const syaw = Math.sin(camera.yaw);
+    const cpitch = Math.cos(camera.pitch);
+    const spitch = Math.sin(camera.pitch);
+    const project = ([x, y, z]) => flat ? [x, y] : [
+      x * cyaw - y * syaw,
+      (x * syaw + y * cyaw) * spitch + z * cpitch
+    ];
+    const sum = add(u, v);
+    const fitting = mode === "dot" ? [u, v, ...(p ? [p] : [])] : [u, v, sum];
+    if (mode === "cross" && !flat) fitting.push(normal);
+    const radius = Math.max(1.35, ...fitting.map(magnitude));
+    const fittingScale = Math.min(width / 2 - 24, height / 2 - 28) / radius;
+    const scale = options.dragScale ?? fittingScale * (options.zoom ?? 1);
+    const screen = point => {
+      const [x, y] = project(point);
+      return [width / 2 + x * scale, height / 2 - y * scale];
+    };
+
+    function line(from, to, color, weight = 1, dashed = false) {
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = weight;
+      ctx.setLineDash(dashed ? [5, 5] : []);
+      ctx.moveTo(...screen(from));
+      ctx.lineTo(...screen(to));
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    const labels = [];
+    function label(text, x, y, color) {
+      ctx.font = "700 13px system-ui";
+      ctx.textBaseline = "middle";
+      const textWidth = ctx.measureText(text).width;
+      const choices = [[8,-10], [8,12], [-textWidth-8,-10], [-textWidth-8,12]];
+      const position = choices.map(([dx, dy]) => [
+        Math.max(5, Math.min(width - textWidth - 5, x + dx)),
+        Math.max(9, Math.min(height - 9, y + dy))
+      ]).find(([left, top]) => !labels.some(box => left < box.right + 4 && left + textWidth + 4 > box.left && Math.abs(top - box.top) < 16));
+      const [left, top] = position || [Math.max(5, Math.min(width - textWidth - 5, x + 8)), Math.max(9, Math.min(height - 9, y + 12))];
+      labels.push({left, right: left + textWidth, top});
+      ctx.strokeStyle = "#143534";
+      ctx.lineWidth = 4;
+      ctx.strokeText(text, left, top);
+      ctx.fillStyle = color;
+      ctx.fillText(text, left, top);
+    }
+
+    function arrow(end, color, text, weight, dashed = false, start = origin) {
+      const [x, y] = screen(end);
+      const [ox, oy] = screen(start);
+      const distance = Math.hypot(x - ox, y - oy);
+      if (distance < 2) return;
+      line(start, end, color, weight, dashed);
+      if (x < 4 || x > width - 4 || y < 4 || y > height - 4) return;
+      const direction = Math.atan2(y - oy, x - ox);
+      const size = Math.min(weight > 2 ? 12 : 7, distance);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - size * Math.cos(direction - .48), y - size * Math.sin(direction - .48));
+      ctx.lineTo(x - size * Math.cos(direction + .48), y - size * Math.sin(direction + .48));
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      label(text, start === origin ? x : (x + ox) / 2, start === origin ? y : (y + oy) / 2, color);
+    }
+
+    const gridSize = Math.max(width, height) / (2 * scale);
+    const rawStep = 33 / scale;
+    const order = 10 ** Math.floor(Math.log10(rawStep));
+    const step = [1, 2, 5, 10].map(value => value * order).find(value => value >= rawStep);
+    const steps = Math.min(30, Math.ceil(gridSize / step));
+    const span = steps * step;
+    const plane = options.plane === "xz" ? (a, b) => [a, 0, b] : options.plane === "yz" ? (a, b) => [0, a, b] : (a, b) => [a, b, 0];
+    if (options.grid) {
+      for (let index = -steps; index <= steps; index++) {
+        const value = index * step;
+        line(plane(value, -span), plane(value, span), colors.grid);
+        line(plane(-span, value), plane(span, value), colors.grid);
+      }
+    }
+
+    axes.slice(0, dimension).forEach((axis, index) => {
+      const [x, y] = project(axis);
+      const length = Math.hypot(x, y);
+      if (length < .025) return;
+      const edge = Math.min((width / 2 - 24) / Math.abs(x), (height / 2 - 24) / Math.abs(y)) / scale;
+      line(mult(axis, -edge), origin, colors.axis, 1, !flat);
+      arrow(mult(axis, edge), colors.axis, "xyz"[index], 1.1);
+      if (!options.grid || !options.ticks || length * scale * step < 20) return;
+      const [px, py] = [y * 3 / length, x * 3 / length];
+      for (let tick = -steps; tick <= steps; tick++) {
+        if (tick === 0 || Math.abs(tick * step) > edge - 18 / (scale * length)) continue;
+        const [tx, ty] = screen(mult(axis, tick * step));
+        ctx.strokeStyle = colors.axis;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(tx - px, ty - py);
+        ctx.lineTo(tx + px, ty + py);
+        ctx.stroke();
+        if (flat || length * scale * step > 30) {
+          ctx.font = "11px system-ui";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#a0bbb4";
+          ctx.fillText(fmt(tick * step), tx + px + 4, ty + py + 8);
+        }
+      }
+    });
+
+    if ((mode === "cross" || mode === "sum") && area > 0) {
+      const polygon = options.triangle ? [origin, u, v] : [origin, u, sum, v];
+      ctx.beginPath();
+      ctx.moveTo(...screen(polygon[0]));
+      polygon.slice(1).forEach(point => ctx.lineTo(...screen(point)));
+      ctx.closePath();
+      ctx.fillStyle = mode === "sum" ? "rgba(242,198,255,.15)" : "rgba(186,244,201,.15)";
+      ctx.fill();
+      if (options.triangle) line(u, v, colors.n, 1.35, true);
+      line(u, sum, colors.v, 1.3, true);
+      line(v, sum, colors.u, 1.3, true);
+    }
+
+    if (mode === "dot" && angle !== null && angle > .06) {
+      const along = mult(u, 1 / magnitude(u));
+      let across = sub(v, mult(along, u.reduce((sum, value, index) => sum + value * v[index], 0) / magnitude(u)));
+      if (magnitude(across) < 1e-8) {
+        const reference = axes.find(axis => Math.abs(dot(axis, along)) < .9 && (!flat || axis[2] === 0));
+        across = sub(reference, mult(along, dot(reference, along)));
+      }
+      across = mult(across, 1 / magnitude(across));
+      const radius = Math.min(magnitude(u), magnitude(v), 62 / scale) * .58;
+      const arc = step => mult(add(mult(along, Math.cos(step)), mult(across, Math.sin(step))), radius);
+      for (let step = 0; step < 30; step++) {
+        line(arc(angle * step / 30), arc(angle * (step + 1) / 30), "#e9d6a7", 1.4);
+      }
+      if (radius * scale > 13) label("θ", ...screen(arc(angle / 2)), "#f1e2ba");
+    }
+
+    if ((mode === "sum" || mode === "cross") && options.sum) arrow(sum, colors.s, "u + v", 2.6, mode === "cross");
+    if (mode === "sum" && options.diff) arrow(u, colors.diff, "u − v", 2.5, true, v);
+    arrow(u, colors.u, "u", 3.8);
+    arrow(v, colors.v, "v", 3.4);
+    if (mode === "dot" && p) {
+      line(u, p, colors.n, 1.5, true);
+      arrow(p, colors.n, "p", 2.45, true);
+      const residual = sub(u, p);
+      const marker = Math.min(.23, magnitude(v) * .22, magnitude(residual) * .28);
+      if (marker * scale > 4) {
+        const side = mult(v, marker / magnitude(v));
+        const up = mult(residual, marker / magnitude(residual));
+        line(add(p, side), add(add(p, side), up), colors.n, 1.2);
+        line(add(add(p, side), up), add(p, up), colors.n, 1.2);
+      }
+    }
+    if (mode === "cross" && !flat) arrow(normal, colors.n, "n", 3.4);
+    if (mode === "cross" && flat && area > 0) {
+      label(n[2] > 0 ? "⊙ n sai da tela (+z)" : "⊗ n entra na tela (−z)", 9, 26, colors.n);
+    }
+    ctx.beginPath();
+    ctx.arc(...screen(origin), 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = colors.axis;
+    ctx.fill();
+    return {shortened, scale, screen, width, height};
+  }
+
+  function redraw() {
+    labGeometry = plot(lab, scene, op, dim, view, {
+      ...layers, zoom, ticks: true, plane: byId("camera").value, dragScale: drag?.scale
+    });
+    return labGeometry?.shortened;
+  }
+
+  function update() {
+    const vectors = coords.map(inputs => inputs.map((input, index) => (
+      dim === 2 && index === 2 ? 0 : input.validity.valid ? input.valueAsNumber : NaN
+    )));
+    const valid = vectors.flat().every(Number.isFinite);
+    scene = valid ? calculate(...vectors) : null;
+    const shortened = redraw();
+    const readout = byId("readout");
+    const summary = byId("scene-summary");
+    if (!valid) {
+      readout.textContent = "Preencha as componentes visíveis com números entre −20 e 20, com até duas casas decimais.";
+      summary.textContent = "O desenho aparece quando as componentes são válidas.";
+      byId("geo-live").textContent = "Preencha componentes válidas para gerar os comandos.";
+      return;
+    }
+    const {u, v, d, n, area, angle, p} = scene;
+    let formula;
+    let rows;
+    let note;
+    const steps = [];
+    if (op === "dot") {
+      formula = "u · v = " + u.slice(0, dim).map((value, index) => "(" + fmt(value) + " × " + fmt(v[index]) + ")").join(" + ") + " = " + fmt(d);
+      rows = [
+        ["Ângulo θ", angle === null ? "Indefinido" : fmt(angle * 180 / Math.PI) + "°"],
+        ["Projeção p", p ? tuple(p, dim) : "Indefinida"],
+        ["(u − p) · v", p ? fmt(dot(sub(u, p), v)) : "—"]
+      ];
+      note = angle === null ? "O ângulo exige dois vetores não nulos." : d === 0 ? "Os dois vetores são perpendiculares." : d > 0 ? "O ângulo é menor que 90°." : "O ângulo é maior que 90°.";
+      if (!p) note += " Para definir a projeção, v precisa ter comprimento positivo.";
+      if (angle !== null) steps.push("cos θ = " + fmt(d) + " / (" + fmt(magnitude(u)) + " × " + fmt(magnitude(v)) + ") ≈ " + fmt(Math.cos(angle)));
+      if (p) steps.push("p = (" + fmt(d) + " / " + fmt(dot(v, v)) + ") v");
+      summary.textContent = p ? "O tracejado de u até p é perpendicular à reta de v quando u e p são distintos." : "O vetor v é nulo, então a projeção fica indefinida.";
+    } else if (op === "sum") {
+      const sum = add(u, v);
+      const difference = sub(u, v);
+      formula = "u + v = " + tuple(sum, dim);
+      rows = [
+        ["Diferença u − v", tuple(difference, dim)],
+        ["Comprimento ‖u + v‖", fmt(magnitude(sum))],
+        ["Comprimento ‖u − v‖", fmt(magnitude(difference))]
+      ];
+      steps.push("u + v = " + tuple(u, dim) + " + " + tuple(v, dim));
+      note = "Some as componentes do mesmo eixo. A diferença é o deslocamento da ponta de v até a ponta de u.";
+      summary.textContent = area === 0 ? "Os vetores dependem da mesma direção ou um deles é nulo. O paralelogramo se reduz a uma linha ou a um ponto." : "A soma parte da origem até o vértice oposto do paralelogramo. A diferença vai da ponta de v até a de u.";
+    } else {
+      formula = "n = u × v = " + tuple(n, 3);
+      rows = [
+        ["Área do paralelogramo", fmt(area) + " unid.²"],
+        ["Área do triângulo", fmt(area / 2) + " unid.²"],
+        ["n · u e n · v", fmt(dot(n, u)) + " e " + fmt(dot(n, v))]
+      ];
+      const component = (i, j) => "(" + fmt(u[i]) + " × " + fmt(v[j]) + ") − (" + fmt(u[j]) + " × " + fmt(v[i]) + ")";
+      if (dim === 3) steps.push("nₓ = " + component(1, 2), "nᵧ = " + component(2, 0));
+      steps.push("n_z = " + component(0, 1));
+      if (dim === 2) rows.splice(0, 0, ["Área orientada (n_z)", fmt(n[2])]);
+      note = area === 0 ? "A área é zero e o vetor normal resultante é nulo." : "Trocar u e v inverte o sentido de n e preserva a área.";
+      summary.textContent = area === 0 ? "Sem área para preencher." : dim === 2
+        ? "A região sombreada é o paralelogramo. A normal tem direção perpendicular à tela."
+        : "A região sombreada é o paralelogramo. A normal é perpendicular a essa região.";
+      if (layers.triangle && area > 0) summary.textContent = "A área sombreada é a do triângulo entre a origem e as pontas de u e v. As linhas tracejadas completam o paralelogramo.";
+      if (shortened) summary.textContent += " A seta de n foi encurtada para preservar a leitura dos vetores.";
+    }
+
+    const equation = document.createElement("p");
+    equation.className = "live-formula";
+    equation.textContent = formula;
+    const list = document.createElement("dl");
+    rows.forEach(([label, value]) => {
+      const row = document.createElement("div");
+      const term = document.createElement("dt");
+      const description = document.createElement("dd");
+      term.textContent = label;
+      description.textContent = value;
+      row.append(term, description);
+      list.append(row);
+    });
+    const explanation = document.createElement("p");
+    explanation.textContent = note;
+    const calculations = steps.map(text => {
+      const line = document.createElement("p");
+      line.className = "breakdown";
+      line.textContent = text;
+      return line;
+    });
+    readout.replaceChildren(equation, ...calculations, list, explanation);
+    updateCommands(u, v, area);
+  }
+
+  function updateCommands(u, v, area) {
+    const vector = value => "Vector((" + value.join(", ") + "))";
+    const lifted = op === "cross" || dim === 3;
+    const point = lifted ? "(0, 0, 0)" : "(0, 0)";
+    const commands = ["u = " + vector(u.slice(0, lifted ? 3 : 2)), "v = " + vector(v.slice(0, lifted ? 3 : 2))];
+    if (op === "dot") {
+      commands.push("d = u * v");
+      if (magnitude(u) > 0 && magnitude(v) > 0) commands.push("a = acos(d / (Length(u) * Length(v)))");
+      if (magnitude(v) > 0) commands.push("p = (d / (v * v)) * v", "q = u - p", "c = q * v");
+    } else {
+      if (op === "sum") commands.push("s = u + v", "d = u - v");
+      if (op === "cross") commands.push("n = Cross(u, v)", "m = Length(n)", "c = n * u", "d = n * v");
+      if (area > 0) commands.push("O = " + point, "P = Polygon(O, O + u, O + u + v, O + v)", "Area(P)");
+    }
+    byId("geo-live").textContent = commands.join("\n");
+  }
+
+  function sync() {
+    all("[data-op]").forEach(button => button.setAttribute("aria-pressed", button.dataset.op === op));
+    all("button[data-mode]").forEach(button => button.setAttribute("aria-pressed", Number(button.dataset.mode) === dim));
+    all(".coord").forEach(row => row.dataset.mode = dim);
+    coords.forEach(inputs => {
+      inputs[2].disabled = dim === 2;
+      inputs[2].parentElement.hidden = dim === 2;
+    });
+    lab.classList.toggle("orbit", dim === 3);
+    lab.classList.toggle("planar", dim === 2);
+    byId("scene-help").textContent = dim === 3 ? "Arraste para girar. Use as vistas ou o zoom para examinar a cena." : "Arraste a ponta de u ou v para mover o vetor. Use − e + para o zoom.";
+    byId("show-sum").parentElement.hidden = op === "dot";
+    byId("show-diff").parentElement.hidden = op !== "sum";
+    byId("show-triangle").parentElement.hidden = op === "dot";
+    byId("full-normal").parentElement.hidden = op !== "cross" || dim === 2;
+    byId("orbit-controls").hidden = dim === 2;
+    byId("stage-title").textContent = modeTitle[op] + (dim === 2 ? " no plano xy" : " no espaço");
+    const resultLegend = byId("result-legend");
+    resultLegend.textContent = op === "dot" ? "p = projeção de u sobre v" : op === "cross" ? "n = u × v" : "s = u + v";
+    resultLegend.classList.toggle("s", op === "sum");
+    resultLegend.hidden = op === "sum" && !layers.sum;
+    byId("sum-legend").hidden = op !== "cross" || !layers.sum;
+    byId("diff-legend").hidden = op !== "sum" || !layers.diff;
+    byId("dim-note").textContent = dim === 2 ? "Componentes de −20 a 20, com até duas casas decimais. No plano, z vale zero." : "Componentes de −20 a 20, com até duas casas decimais. Arraste o desenho para girar.";
+    update();
+  }
+
+  function chooseExample(key) {
+    const example = examples[key];
+    op = example.op;
+    dim = example.dim;
+    resetCamera();
+    [example.u, example.v].forEach((values, index) =>
+      values.forEach((value, axis) => coords[index][axis].value = value)
+    );
+    byId("preset").value = key;
+    sync();
+  }
+
+  function customize() {
+    byId("preset").value = "custom";
+    sync();
+  }
+
+  all("[data-op]").forEach(button => button.addEventListener("click", () => {
+    if (button.dataset.op === op) return;
+    op = button.dataset.op;
+    customize();
+  }));
+  all("button[data-mode]").forEach(button => button.addEventListener("click", () => {
+    if (Number(button.dataset.mode) === dim) return;
+    dim = Number(button.dataset.mode);
+    resetCamera();
+    customize();
+  }));
+  coords.flat().forEach(input => {
+    input.addEventListener("input", () => {
+      byId("preset").value = "custom";
+      update();
+    });
+  });
+  byId("preset").addEventListener("change", event => chooseExample(event.target.value));
+  byId("swap").addEventListener("click", () => {
+    coords[0].forEach((input, index) => {
+      const other = coords[1][index];
+      [input.value, other.value] = [other.value, input.value];
+    });
+    customize();
+  });
+  all("[data-example]").forEach(button => button.addEventListener("click", () => {
+    chooseExample(button.dataset.example);
+    byId("laboratorio").scrollIntoView();
+    byId("preset").focus({preventScroll: true});
+  }));
+  const layerInputs = {
+    grid: byId("show-grid"), sum: byId("show-sum"), diff: byId("show-diff"),
+    triangle: byId("show-triangle"), normal: byId("full-normal")
+  };
+  Object.entries(layerInputs).forEach(([key, input]) => input.addEventListener("change", () => {
+    layers[key] = input.checked;
+    sync();
+  }));
+
+  const camera = byId("camera");
+  function resetCamera() {
+    view = {...initialView};
+    camera.value = "oblique";
+    zoom = 1;
+    byId("zoom-level").textContent = "100%";
+  }
+
+  function changeZoom(direction) {
+    zoom = Math.max(.45, Math.min(3, zoom * 1.18 ** direction));
+    byId("zoom-level").textContent = Math.round(zoom * 100) + "%";
+    redraw();
+  }
+
+  function orbit(yaw, pitch = 0) {
+    view.yaw += yaw;
+    view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, view.pitch + pitch));
+    camera.value = "custom";
+    redraw();
+  }
+
+  camera.addEventListener("change", () => {
+    view = {...views[camera.value]};
+    redraw();
+  });
+  all("[data-turn]").forEach(button => button.addEventListener("click", () => orbit(Number(button.dataset.turn) * Math.PI / 8)));
+  all("[data-zoom]").forEach(button => button.addEventListener("click", () => changeZoom(Number(button.dataset.zoom))));
+  byId("reset-view").addEventListener("click", () => {
+    resetCamera();
+    redraw();
+  });
+  lab.addEventListener("wheel", event => {
+    if (document.activeElement !== lab || !event.deltaY) return;
+    event.preventDefault();
+    changeZoom(-Math.sign(event.deltaY));
+  }, {passive: false});
+  lab.addEventListener("keydown", event => {
+    const directions = {ArrowLeft: [-.16, 0], ArrowRight: [.16, 0], ArrowUp: [0, -.16], ArrowDown: [0, .16]};
+    if (dim === 3 && directions[event.key]) {
+      event.preventDefault();
+      orbit(...directions[event.key]);
+    } else if (event.key === "+" || event.key === "-") {
+      event.preventDefault();
+      changeZoom(event.key === "+" ? 1 : -1);
+    }
+  });
+  lab.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || drag || !scene || !labGeometry) return;
+    lab.focus({preventScroll: true});
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    if (dim === 2) {
+      const {left, top} = lab.getBoundingClientRect();
+      const distances = [scene.u, scene.v].map(point => {
+        const [x, y] = labGeometry.screen(point);
+        return Math.hypot(event.clientX - left - x, event.clientY - top - y);
+      });
+      if (Math.min(...distances) > 25) {
+        drag = null;
+        return;
+      }
+      drag.vector = distances[0] <= distances[1] ? 0 : 1;
+      drag.scale = labGeometry.scale;
+    }
+    lab.setPointerCapture(event.pointerId);
+  });
+  lab.addEventListener("pointermove", event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (dim === 3) {
+      orbit((event.clientX - drag.x) * .012, (event.clientY - drag.y) * .012);
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      return;
+    }
+    const {left, top, width, height} = lab.getBoundingClientRect();
+    const clamp = value => Math.max(-20, Math.min(20, Math.round(value * 100) / 100));
+    coords[drag.vector][0].value = clamp((event.clientX - left - width / 2) / drag.scale);
+    coords[drag.vector][1].value = clamp((top + height / 2 - event.clientY) / drag.scale);
+    byId("preset").value = "custom";
+    update();
+  });
+  lab.addEventListener("lostpointercapture", () => {
+    drag = null;
+    redraw();
+  });
+
+  const questions = [
+    {topic: "Produto escalar", prompt: "Para u = (3; −2) e v = (1; 4), calcule u · v.", fields: ["u · v"], values: [-5], hint: "Some os produtos das componentes de mesmo eixo.", answer: "3 × 1 + (−2) × 4 = 3 − 8 = −5."},
+    {topic: "Ângulo", prompt: "Qual é o ângulo entre u = (1; 1; 0) e v = (1; −1; 0)? Responda em graus.", fields: ["θ (graus)"], values: [90], hint: "Primeiro calcule u · v e use a relação com o cosseno.", answer: "u · v = 1 − 1 = 0. Ambos os vetores são não nulos, então θ = 90°."},
+    {topic: "Projeção", prompt: "Encontre a projeção de u = (3; 4) sobre v = (1; 1).", fields: ["p em x", "p em y"], values: [3.5, 3.5], hint: "Multiplique v pelo quociente (u · v)/(v · v).", answer: "u · v = 7 e v · v = 2. A projeção é (7/2; 7/2)."},
+    {topic: "Produto vetorial", prompt: "Calcule u × v para u = (1; 2; 0) e v = (0; 1; 3).", fields: ["n em x", "n em y", "n em z"], values: [6, -3, 1], hint: "Para a componente y, multiplique z de u por x de v e subtraia x de u vezes z de v.", answer: "Em x, 2 × 3 − 0 × 1 = 6. Em y, 0 × 0 − 1 × 3 = −3. Em z, 1 × 1 − 2 × 0 = 1."},
+    {topic: "Área do triângulo", prompt: "Os lados a partir de um vértice são u = (4; 0; 0) e v = (2; 3; 0). Qual é a área do triângulo?", fields: ["Área (unid.²)"], values: [6], hint: "A área do triângulo é metade do módulo do produto vetorial.", answer: "u × v = (0; 0; 12). O paralelogramo tem área 12, então o triângulo tem área 6."},
+    {topic: "Área orientada", prompt: "No plano xy, tome u = (1; 2) e v = (3; 1). Qual é a componente z de v × u?", fields: ["Componente z"], values: [5], hint: "A ordem pedida é v × u. Calcule vₓuᵧ − vᵧuₓ.", answer: "3 × 2 − 1 × 1 = 5. A normal aponta para +z e a área é 5."}
+  ];
+  const solved = new Set();
+  const decimal = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/;
+  function parseAnswer(text) {
+    const parts = text.replaceAll(",", ".").replaceAll("−", "-").trim().split("/").map(part => part.trim());
+    if (parts.length > 2 || !parts.every(part => decimal.test(part))) return NaN;
+    const [numerator, denominator = 1] = parts.map(Number);
+    return numerator / denominator;
+  }
+
+  questions.forEach((question, index) => {
+    const form = document.createElement("form");
+    form.className = "exercise";
+    form.innerHTML = '<h3></h3><p></p><div class="answers"></div><div class="actions"><button type="submit">Conferir</button><button type="button" class="hint" aria-expanded="false">Dica</button></div><p class="hint-text" hidden></p><p class="feedback" role="status"></p>';
+    form.querySelector("h3").textContent = question.topic;
+    form.querySelector("p").textContent = question.prompt;
+    const hint = form.querySelector(".hint");
+    const hintText = form.querySelector(".hint-text");
+    hintText.id = "hint-" + index;
+    hintText.textContent = question.hint;
+    hint.setAttribute("aria-controls", hintText.id);
+    hint.addEventListener("click", () => {
+      hintText.hidden = !hintText.hidden;
+      hint.setAttribute("aria-expanded", !hintText.hidden);
+    });
+    const inputs = question.fields.map(field => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "text";
+      input.autocomplete = "off";
+      label.append(field, input);
+      form.querySelector(".answers").append(label);
+      return input;
+    });
+    const feedback = form.querySelector(".feedback");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const values = inputs.map(input => parseAnswer(input.value));
+      const valid = values.every(Number.isFinite);
+      const correct = valid && values.every((value, axis) => Math.abs(value - question.values[axis]) < 1e-8);
+      feedback.classList.toggle("ok", correct);
+      if (correct) {
+        solved.add(index);
+        feedback.textContent = "Correto. " + question.answer;
+      } else {
+        feedback.textContent = valid ? "Revise a conta e tente novamente. A dica pode ajudar." : "Preencha cada campo com um número ou uma fração válida.";
+      }
+      byId("progress").value = solved.size;
+      byId("progress-text").textContent = solved.size + " de " + questions.length + " resolvidos";
+    });
+    byId("quiz").append(form);
+  });
+
+  all("[data-copy]").forEach(button => button.addEventListener("click", async () => {
+    const block = byId(button.dataset.copy);
+    const status = button.parentElement.querySelector(".copy-status");
+    try {
+      await navigator.clipboard.writeText(block.textContent);
+      status.textContent = "Comandos copiados.";
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(block);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Comandos selecionados. Use Ctrl+C ou ⌘C para copiá-los.";
+    }
+  }));
+
+  const cover = calculate([2.7, 0, 0], [.7, 2.6, .35]);
+  chooseExample("dot");
+  const resize = new ResizeObserver(() => {
+    plot(hero, cover, "cross", 3, initialView, {grid: true});
+    redraw();
+  });
+  resize.observe(hero);
+  resize.observe(lab);
+})();
+</script>
+</body>
+</html>
