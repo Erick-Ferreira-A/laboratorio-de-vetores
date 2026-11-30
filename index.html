@@ -160,8 +160,8 @@ footer{padding:1.4rem 0 2rem;color:var(--muted);font-size:var(--small)}
 .layer-options{display:flex;flex-wrap:wrap;gap:.35rem .8rem}
 .layer-options label{display:flex;align-items:center;gap:.25rem;color:var(--muted);font-size:var(--small)}
 .layer-options input{accent-color:var(--green);width:1rem;height:1rem}
-.stage .key.s{--key:#f2c6ff}
-.stage .key.diff{--key:#f5da94}
+.stage .key.s,.hero-figure .key.s{--key:#f2c6ff}
+.stage .key.diff,.hero-figure .key.diff{--key:#f5da94}
 .breakdown{font-family:var(--mono);overflow-wrap:anywhere}
 .detail-panel .copy-status{display:block;margin:.3rem 0 0}
 @media (min-width:851px){.stage canvas{height:clamp(350px,41vw,530px)}}
@@ -253,8 +253,15 @@ button:disabled{opacity:.55;cursor:default}
         <a class="button" href="#laboratorio">Abrir laboratório</a>
       </div>
       <figure class="hero-figure">
-        <canvas id="hero-canvas" role="img" aria-label="Dois vetores, u e v, formam um paralelogramo. O vetor normal n é perpendicular à sua superfície."></canvas>
-        <figcaption><span class="key u">u</span><span class="key v">v</span><span class="key n">n = u × v (direção)</span><span>Área = ‖n‖</span><span id="cover-mode">Vista 2D · plano xy</span></figcaption>
+        <canvas id="hero-canvas" role="img" aria-label="A vista plana mostra o produto vetorial. A vista espacial mostra a soma e a diferença de u e v no paralelogramo."></canvas>
+        <figcaption>
+          <span class="key u">u</span><span class="key v">v</span>
+          <span class="key n" data-cover-view="2">n = u × v (direção)</span>
+          <span data-cover-view="2">Área = ‖n‖</span>
+          <span class="key s" data-cover-view="3" id="cover-sum" hidden>u + v</span>
+          <span class="key diff" data-cover-view="3" id="cover-difference" hidden>u − v</span>
+          <span id="cover-mode">Vista 2D · plano xy</span>
+        </figcaption>
       </figure>
     </div>
   </header>
@@ -686,7 +693,7 @@ r = Cross(v, u)</code></pre>
     const sum = add(u, v);
     const fitting = mode === "dot" || options.beam ? [u, v, ...(mode === "dot" && p ? [p] : [])] : [u, v, sum];
     if (mode === "cross" && !flat) fitting.push(normal);
-    const radius = Math.max(1.35, ...fitting.map(magnitude));
+    const radius = options.fitRadius ?? Math.max(1.35, ...fitting.map(magnitude));
     const fittingScale = Math.min(width / 2 - 24, height / 2 - 28) / radius;
     const scale = options.dragScale ?? fittingScale * (options.zoom ?? 1);
     const screen = point => {
@@ -1404,8 +1411,15 @@ r = Cross(v, u)</code></pre>
   });
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const cover = calculate([2.7, 0, 0], [.7, 2.6, 0]);
+  const coverSpace = calculate([2, 1, 3], [1, 3, 1]);
+  const coverPlane = calculate([2, 1, 0], [1, 3, 0]);
+  const coverSum = add(coverSpace.u, coverSpace.v);
+  const coverDifference = sub(coverSpace.u, coverSpace.v);
   const coverMode = byId("cover-mode");
+  const coverPlaneLegend = all('[data-cover-view="2"]');
+  const coverSpaceLegend = all('[data-cover-view="3"]');
+  byId("cover-sum").textContent = "u + v = " + tuple(coverSum, 3);
+  byId("cover-difference").textContent = "u − v = " + tuple(coverDifference, 3);
   const cycleLength = 16000;
   const ease = value => .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, value)));
   let coverElapsed = 0;
@@ -1423,8 +1437,15 @@ r = Cross(v, u)</code></pre>
     };
     const flat = tilt < .015;
     const caption = (flat ? "Vista 2D · plano xy" : "Vista 3D") + (coverPaused ? " · Pausada" : "");
-    if (coverMode.textContent !== caption) coverMode.textContent = caption;
-    plot(hero, cover, "cross", 3, camera, {grid: true, coverFlat: flat});
+    if (coverMode.textContent !== caption) {
+      coverMode.textContent = caption;
+      coverPlaneLegend.forEach(item => {item.hidden = !flat;});
+      coverSpaceLegend.forEach(item => {item.hidden = flat;});
+    }
+    plot(hero, flat ? coverPlane : coverSpace, flat ? "cross" : "sum", 3, camera, {
+      grid: true, coverFlat: flat, sum: !flat, diff: !flat,
+      fitRadius: magnitude(coverSum)
+    });
   }
 
   function animateCover(now) {
